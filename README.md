@@ -94,3 +94,6 @@ Rincian alur untuk Claude ada di `.claude/skills/sisir-lowongan/SKILL.md`.
 - Jobstreet menolak unduhan langsung untuk halaman pencarian, jadi dibaca lewat browser bawaan Claude.
 - Status tutup untuk lowongan Glints, Instagram, dan Threads tidak bisa dicek otomatis. Claude memeriksanya di browser.
 - Penilaian dibuat oleh AI dari JD dan profilmu. Pakai sebagai bahan pertimbangan, bukan keputusan akhir.
+
+## Lisensi
+[MIT](LICENSE). Boleh dipakai, diubah, dan disebarkan ulang, asal pemberitahuan hak cipta dan lisensinya tetap disertakan.
