@@ -1,3 +1,5 @@
+STATUS: CONTOH — isi file ini dengan profilmu sendiri, lalu hapus baris ini. Selama baris ini ada, sisir tidak bisa dijalankan.
+
 # Profil untuk penilaian (contoh — ganti dengan profilmu)
 
 Claude membaca file ini untuk menilai **fit**, **lolos**, **pemberi kerja**, dan **timing** setiap lowongan. Tulis jujur dan konkret.

@@ -1,5 +1,6 @@
 {
-  "_petunjuk": "Salin file ini jadi profil.json lalu ubah isinya (atau minta Claude mewawancaraimu: ketik 'buat profil'). Penjelasan tiap bagian ada di PROFIL.md.",
+  "_petunjuk": "Salin file ini jadi profil.json lalu ubah isinya (atau minta Claude mewawancaraimu: ketik 'buat profil'). Penjelasan tiap bagian ada di PROFIL.md. Semua daftar di bawah hanya CONTOH untuk bidang data di Jabodetabek: ganti sesuai bidang dan kotamu.",
+  "profil_selesai": false,
 
   "nama": "Nama Kamu",
   "target_mulai": "Jan 2027",

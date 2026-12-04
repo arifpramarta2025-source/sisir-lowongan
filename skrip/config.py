@@ -10,6 +10,16 @@ PROFIL = os.path.join(AKAR, 'profil.json')
 if not os.path.exists(PROFIL):
     sys.exit('profil.json belum ada. Jalankan:  python skrip/mulai.py   lalu isi profil.json (lihat PROFIL.md).')
 P = json.load(open(PROFIL, encoding='utf-8'))
+CV = os.path.join(AKAR, 'PROFIL-CV.md')
+_belum = []
+if not P.get('profil_selesai'):
+    _belum.append('profil.json masih contoh ("profil_selesai": false)')
+if not os.path.exists(CV) or 'STATUS: CONTOH' in open(CV, encoding='utf-8').read():
+    _belum.append('PROFIL-CV.md belum diisi (masih ada baris "STATUS: CONTOH")')
+if _belum and os.environ.get('SISIR_IZINKAN_CONTOH') != '1':
+    sys.exit('Profil belum siap: ' + '; '.join(_belum) + '.\n'
+             'Isi profil dulu: buka folder ini di Claude Code dan ketik "buat profil" (atau lihat PROFIL.md).\n'
+             'Setelah selesai, ubah "profil_selesai" menjadi true dan hapus baris "STATUS: CONTOH" di PROFIL-CV.md.')
 
 DATA = os.path.join(AKAR, 'data')
 BURSA = os.path.join(AKAR, 'bursa')

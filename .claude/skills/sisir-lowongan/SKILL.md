@@ -15,18 +15,28 @@ Folder kerja = akar repo ini. Di awal setiap sisir, baca `profil.json`, `PROFIL-
 - Status tutup di tabel hanya diubah setelah pengguna menyetujui daftarnya.
 - Artefak Bursa diperbarui di tempat. Kalau tidak bisa diubah, **jangan membuat artefak baru**: simpan `bursa/index.html` dan laporkan.
 
-## Buat profil (kalau `profil.json`/`PROFIL-CV.md` belum diisi atau pengguna minta)
+## Langkah 0 setiap permintaan sisir: profil harus siap
+Sebelum menjalankan apa pun dari "Alur satu sisiran", pastikan profil siap: `"profil_selesai": true` di `profil.json` dan tidak ada baris `STATUS: CONTOH` di `PROFIL-CV.md`. Kalau belum, **berhenti**. Jelaskan bahwa profil perlu diisi dulu, lalu mulai "Buat profil". Skrip (`config.py`) juga menolak jalan selama profil masih contoh. **Jangan** mengakalinya dengan mengubah `profil_selesai` sendiri atau memakai variabel `SISIR_IZINKAN_CONTOH`.
+
+## Buat profil (kalau profil belum siap atau pengguna minta)
 1. Jalankan `python skrip/mulai.py` kalau file belum ada.
-2. Wawancarai pengguna **sedikit demi sedikit** (2–4 pertanyaan sekali tanya), mengikuti urutan `PROFIL.md`:
-   - pendidikan, pengalaman, keahlian, portofolio terkuat, yang belum dimiliki
-   - bidang dan judul posisi yang dicari, peran yang tidak dicari
-   - kota tinggal, kesediaan pindah, sikap terhadap WFH/hybrid/onsite
-   - saringan nilai: industri yang tidak mau dimasuki (riba, rokok, dll.)
-   - gaji minimal untuk Bursa, target mulai, lama kontrak, preferensi pemberi kerja
-   - akun Instagram, portal, atau kata kunci khusus yang ingin disisir
-3. Tulis `profil.json` (ikuti struktur `profil.contoh.json`; daftar `kata` per kata utuh, `*` = awalan) dan `PROFIL-CV.md` (ikuti `PROFIL-CV.contoh.md`). Perbarui juga `sumber.md`.
-4. Sesuaikan `skala_mode` dengan kota pengguna: WFH dan remote di atas, lalu lokasi dekat rumah dapat nilai tinggi dan lokasi jauh dapat nilai rendah. Isi `di_luar_wilayah` dengan kota yang tidak mau didatangi.
-5. Uji: `python -c "import sys; sys.path.insert(0,'skrip'); import config"` harus jalan tanpa galat. Tunjukkan ringkasan profil ke pengguna untuk dikonfirmasi.
+2. Wawancarai pengguna **sedikit demi sedikit** (2–4 pertanyaan sekali tanya). Mulai dari yang paling menentukan pencarian:
+   1. **Bidang dan posisi yang dicari** (mis. data analyst, UI/UX, akuntansi, HR, guru), level (junior/mid/senior), dan peran yang **tidak** mau.
+   2. **Lokasi:** kota tinggal, kota yang mau didatangi, kesediaan pindah, sikap terhadap WFH/hybrid/onsite (seberapa penting WFH baginya).
+   3. **Latar belakang:** pendidikan, lama pengalaman, keahlian/alat, sertifikat, portofolio terkuat, yang belum dimiliki, bahasa.
+   4. **Saringan nilai:** industri yang tidak mau dimasuki sama sekali (riba, rokok, judi, dll.). Jangan berasumsi; tanyakan.
+   5. **Gaji minimal** untuk Bursa (boleh dikosongkan), target mulai, lama kontrak, preferensi pemberi kerja.
+   6. **Sumber khusus:** akun Instagram info loker, portal karier perusahaan, atau situs komunitas di bidangnya.
+   Kalau pengguna punya CV (PDF/DOCX), tawarkan untuk membacanya supaya pertanyaan bagian 3 lebih sedikit.
+3. Tulis `profil.json` (struktur `profil.contoh.json`; daftar `kata` dicocokkan per kata utuh, `*` = awalan) dan `PROFIL-CV.md` (struktur `PROFIL-CV.contoh.md`, tanpa baris `STATUS: CONTOH`).
+   - **Ganti semua daftar contoh** (`kata_kunci`, `kata_relevan`, `peran_dibuang`, `skala_mode`, `di_luar_wilayah`, `saringan_nilai`) sesuai jawaban pengguna. Jangan mewarisi daftar bidang data, kota Jabodetabek, atau saringan riba dari contoh kalau pengguna tidak memintanya.
+   - `kata_relevan` harus menangkap judul-judul di bidang pengguna. Cek dengan 10–15 contoh judul lowongan nyata di bidang itu.
+   - `skala_mode`: WFH/remote di atas, lokasi dekat rumah dapat nilai tinggi, lokasi jauh dapat nilai rendah. `di_luar_wilayah` berisi kota yang tidak mau didatangi.
+   - `pencarian.lokasi_portal` dan `jobstreet_wilayah` mengikuti kota pengguna.
+   - Sesuaikan `sumber.md`: hapus portal riset/NGO dan akun yang tidak relevan dengan bidangnya, lalu tambahkan sumber yang ia sebut.
+4. Tunjukkan **ringkasan profil** (bidang, kata kunci, wilayah, skala mode, saringan nilai, gaji minimal) dan minta pengguna mengonfirmasi atau mengoreksi.
+5. Setelah pengguna setuju, baru set `"profil_selesai": true`. Uji: `python -c "import sys; sys.path.insert(0,'skrip'); import config"` harus jalan tanpa galat.
+6. Tawarkan sisir pertama. Sisir pertama mencari lowongan 14 hari terakhir dan bisa memakan 30–90 menit.
 
 ## Aturan tabel kualifikasi (`data/tabel_kualifikasi.csv`)
 - Memuat **semua** lowongan yang JD-nya terbaca utuh: buka, tutup, gugur, sudah dilamar. **Tidak ada filter gaji**; gaji hanya dicatat.
@@ -75,6 +85,7 @@ Urutan apply:
 **Tanda pilihan:** kalau ada lowongan dengan skor ≥ ambang Bursa yang jatuh ke Cadangan padahal sangat sesuai preferensi kuat pengguna (mis. WFH bagi yang sangat suka WFH), **tawarkan** di laporan untuk ditandai pilihan. Pasang tanda hanya setelah pengguna setuju. Jangan menaikkan skornya. Awali `alasan` dengan "Dipilih: <alasan singkat>. ".
 
 ## Alur satu sisiran
+0. **Cek profil siap** (lihat "Langkah 0" di atas). Kalau belum siap, berhenti dan mulai "Buat profil".
 1. **Sisir API:** `python skrip/sisir_api.py <tanggal terakhir disisir dari sumber.md, YYYY-MM-DD>`. Untuk sisir pertama, pakai tanggal 14 hari lalu.
 2. **Masukan manual:** baca semua file di `masukan/` (poster, PDF, teks berisi tautan), simpan ke `sisir/YYYYMMDD/mentah_masukan.json`, lalu pindahkan filenya ke `masukan/sudah/`.
 3. **Sisir browser:** Jobstreet, Glints, portal riset/NGO, lalu media sosial (lihat `skrip/browser/catatan_browser.md`). Simpan sebagai `sisir/YYYYMMDD/mentah_<sumber>.json`.

@@ -43,7 +43,9 @@ Perkiraan waktu: persiapan ±15 menit, satu kali sisir 30–90 menit (sebagian b
 2. **Buka folder ini di Claude Code**, lalu ketik:
    > buat profil
 
-   Claude akan mewawancaraimu (pendidikan, pengalaman, bidang, kota, WFH, saringan nilai, gaji minimal, dan seterusnya), lalu mengisi `profil.json` dan `PROFIL-CV.md`. Kamu juga bisa mengisinya sendiri. Penjelasan tiap isian ada di [PROFIL.md](PROFIL.md).
+   Claude akan mewawancaraimu, mulai dari bidang dan posisi yang dicari, lalu kota dan WFH, latar belakang, saringan nilai, dan gaji minimal. Hasilnya ditulis ke `profil.json` dan `PROFIL-CV.md`, lalu ringkasannya ditunjukkan untuk kamu konfirmasi. Kamu juga bisa mengisinya sendiri; penjelasan tiap isian ada di [PROFIL.md](PROFIL.md).
+
+   **Sisir tidak akan jalan sebelum profil selesai.** Isi bawaan `profil.json` hanya contoh (bidang data di Jabodetabek), dan skrip menolak berjalan selama profil masih berstatus contoh. Kalau kamu langsung mengetik "sisir lowongan", Claude akan mengajakmu mengisi profil dulu.
 3. **Sisir pertama**, ketik:
    > sisir lowongan
 
@@ -87,6 +89,7 @@ Rincian alur untuk Claude ada di `.claude/skills/sisir-lowongan/SKILL.md`.
 | `bursa/index.html` | Bursa hasil generate | **tidak** |
 
 ## Batasan dan catatan
+- **Pakai dengan wajar dan atas tanggung jawabmu sendiri.** Alat ini membaca halaman lowongan publik dan, kalau kamu izinkan, akun media sosialmu lewat browser. Beberapa situs (mis. LinkedIn, Instagram) membatasi pengambilan data otomatis dalam ketentuan layanannya. Jangan menyisir terlalu sering (cukup seminggu sekali) dan jangan menyebarkan ulang data yang diambil.
 - Sumber yang butuh login hanya dibaca lewat Claude in Chrome dengan sesimu sendiri. Kalau ekstensi tidak tersambung, sumber itu dilewati dan disebut di laporan.
 - Jobstreet menolak unduhan langsung untuk halaman pencarian, jadi dibaca lewat browser bawaan Claude.
 - Status tutup untuk lowongan Glints, Instagram, dan Threads tidak bisa dicek otomatis. Claude memeriksanya di browser.

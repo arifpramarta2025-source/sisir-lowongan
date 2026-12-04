@@ -2,9 +2,19 @@
 
 Folder ini asisten cari kerja untuk satu orang, yaitu pengguna yang membuka folder ini. Balas dalam bahasa Indonesia, kecuali pengguna memakai bahasa lain.
 
-## Di awal setiap sesi
-- Kalau `profil.json` atau `PROFIL-CV.md` belum ada, jalankan `python skrip/mulai.py`, lalu tawarkan wawancara profil (skill `sisir-lowongan`, bagian "Buat profil").
-- Preferensi pribadi pengguna **hanya** diambil dari `profil.json` dan `PROFIL-CV.md`. Jangan mengarang preferensi yang tidak tertulis di sana.
+## Di awal setiap sesi: cek profil dulu, apa pun permintaan pengguna
+Profil **belum siap** kalau salah satu ini benar:
+- `profil.json` atau `PROFIL-CV.md` belum ada
+- `profil.json` berisi `"profil_selesai": false`
+- `PROFIL-CV.md` masih memuat baris `STATUS: CONTOH`
+
+Kalau profil belum siap:
+1. **Jangan menyisir**, walaupun pengguna langsung minta "sisir lowongan". Isi file contoh (bidang data, Jabodetabek, saringan riba) **bukan** preferensi pengguna dan tidak boleh dipakai.
+2. Sapa singkat dan jelaskan alurnya: (a) cek persiapan, (b) wawancara profil ±10 menit, (c) baru sisir pertama.
+3. Cek persiapan: Python (`python --version`), paket (`python -c "import pandas, openpyxl, jobspy"`), dan curl. Kalau ada yang kurang, beri tahu cara memasangnya (lihat README "Sebelum mulai") dan tunggu sampai siap.
+4. Jalankan `python skrip/mulai.py` kalau file profil belum ada, lalu mulai wawancara (skill `sisir-lowongan`, bagian "Buat profil").
+
+Preferensi pribadi pengguna **hanya** diambil dari `profil.json` dan `PROFIL-CV.md` yang sudah diisi bersama pengguna. Jangan mengarang preferensi yang tidak tertulis di sana.
 
 ## Batasan (selalu berlaku)
 - Hanya membaca, menyaring, dan memperbarui. **Jangan melamar, mengirim pesan/email, menyukai, atau mengikuti akun apa pun.**
