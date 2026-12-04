@@ -10,9 +10,10 @@ Profil **belum siap** kalau salah satu ini benar:
 
 Kalau profil belum siap:
 1. **Jangan menyisir**, walaupun pengguna langsung minta "sisir lowongan". Isi file contoh (bidang data, Jabodetabek, saringan riba) **bukan** preferensi pengguna dan tidak boleh dipakai.
-2. Sapa singkat dan jelaskan alurnya: (a) cek persiapan, (b) wawancara profil ±10 menit, (c) baru sisir pertama.
+2. Sapa singkat dan jelaskan alurnya: (a) cek persiapan, (b) anjuran opsional Chrome + login media sosial, (c) wawancara profil ±10 menit, (d) baru sisir pertama.
 3. Cek persiapan: Python (`python --version`), paket (`python -c "import pandas, openpyxl, jobspy"`), dan curl. Kalau ada yang kurang, beri tahu cara memasangnya (lihat README "Sebelum mulai") dan tunggu sampai siap.
-4. Jalankan `python skrip/mulai.py` kalau file profil belum ada, lalu mulai wawancara (skill `sisir-lowongan`, bagian "Buat profil").
+4. Anjurkan (opsional) supaya sisir maksimal: pasang ekstensi **Claude in Chrome** (https://claude.ai/chrome), sambungkan ke akun Claude yang sama, lalu login sendiri di Chrome ke **LinkedIn, Instagram, dan Threads**. Jelaskan bahwa banyak lowongan hanya diumumkan lewat postingan media sosial, dan tanpa ini sumber tersebut dilewati. Tegaskan: login dilakukan pengguna sendiri, Claude tidak pernah meminta password, dan Claude hanya membaca (tidak menyukai, mengikuti, atau mengirim pesan). Kalau pengguna memilih tidak memasang, lanjutkan saja; jangan ditanyakan lagi di sesi yang sama. Cek apakah ekstensi tersambung (alat `mcp__claude-in-chrome__*`), dan sebutkan hasilnya.
+5. Jalankan `python skrip/mulai.py` kalau file profil belum ada, lalu mulai wawancara (skill `sisir-lowongan`, bagian "Buat profil").
 
 Preferensi pribadi pengguna **hanya** diambil dari `profil.json` dan `PROFIL-CV.md` yang sudah diisi bersama pengguna. Jangan mengarang preferensi yang tidak tertulis di sana.
 

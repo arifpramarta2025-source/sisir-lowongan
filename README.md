@@ -20,9 +20,9 @@ Semua preferensi pribadi (bidang, lokasi, WFH, saringan nilai seperti riba, gaji
 | **Paket Python** | pandas, openpyxl, python-jobspy | `pip install -r requirements.txt` |
 | **curl** | Mengunduh halaman lowongan | Sudah ada di Windows 10+, macOS, dan Linux |
 
-| Opsional | Untuk apa |
+| Opsional, tapi **sangat dianjurkan** | Untuk apa |
 |---|---|
-| **Ekstensi Claude in Chrome**, login ke Instagram/Threads/LinkedIn di Chrome-mu | Menyisir postingan lowongan di Instagram, Threads, dan LinkedIn. Tanpa ekstensi ini, sumber tersebut dilewati. Claude tidak akan pernah meminta password-mu. |
+| **Ekstensi Claude in Chrome** (https://claude.ai/chrome), lalu **login sendiri** ke LinkedIn, Instagram, dan Threads di Chrome | Banyak lowongan hanya diumumkan lewat postingan media sosial. Dengan ekstensi ini Claude bisa membacanya memakai sesi login-mu. Tanpa ekstensi, sumber tersebut dilewati. Claude tidak pernah meminta password-mu dan hanya membaca: tidak menyukai, mengikuti, atau mengirim pesan. |
 | **Node.js** | Menguji halaman Bursa (`skrip/uji_halaman.js`) |
 | **Artefak claude.ai** | Supaya Bursa bisa dibuka sebagai halaman web di claude.ai. Tanpa ini, buka `bursa/index.html` langsung di browser. |
 
@@ -40,17 +40,18 @@ Perkiraan waktu: persiapan ±15 menit, satu kali sisir 30–90 menit (sebagian b
    python skrip/mulai.py
    ```
    `mulai.py` membuat `profil.json`, `PROFIL-CV.md`, `sumber.md`, dan folder `data/`. File-file ini **tidak ikut ter-upload** ke GitHub (lihat `.gitignore`).
-2. **Buka folder ini di Claude Code**, lalu ketik:
+2. **(Opsional, dianjurkan)** Pasang ekstensi Claude in Chrome, sambungkan ke akun Claude yang sama, lalu login ke LinkedIn, Instagram, dan Threads di Chrome. Claude juga akan mengingatkan ini di awal.
+3. **Buka folder ini di Claude Code**, lalu ketik:
    > buat profil
 
    Claude akan mewawancaraimu, mulai dari bidang dan posisi yang dicari, lalu kota dan WFH, latar belakang, saringan nilai, dan gaji minimal. Pertanyaan yang jawabannya pasti (level, mode kerja, industri yang dihindari, gaji, kontrak) muncul sebagai kartu pilihan yang tinggal diklik, selalu dengan isian "Other" untuk jawaban sendiri. Sisanya cukup diketik. Hasilnya ditulis ke `profil.json` dan `PROFIL-CV.md`, lalu ringkasannya ditunjukkan untuk kamu konfirmasi. Kamu juga bisa mengisinya sendiri; penjelasan tiap isian ada di [PROFIL.md](PROFIL.md).
 
    **Sisir tidak akan jalan sebelum profil selesai.** Isi bawaan `profil.json` hanya contoh (bidang data di Jabodetabek), dan skrip menolak berjalan selama profil masih berstatus contoh. Kalau kamu langsung mengetik "sisir lowongan", Claude akan mengajakmu mengisi profil dulu.
-3. **Sisir pertama**, ketik:
+4. **Sisir pertama**, ketik:
    > sisir lowongan
 
    Claude menjalankan seluruh alur dan memberi laporan di akhir.
-4. Buka `bursa/index.html` di browser, atau tautan artefak kalau kamu memakainya.
+5. Buka `bursa/index.html` di browser, atau tautan artefak kalau kamu memakainya.
 
 Perintah lain yang bisa diketik ke Claude:
 - "sudah saya lamar: <nama lowongan>" untuk mencatat lamaran terkirim

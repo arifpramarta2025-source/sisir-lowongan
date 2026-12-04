@@ -19,7 +19,7 @@ Folder kerja = akar repo ini. Di awal setiap sisir, baca `profil.json`, `PROFIL-
 Sebelum menjalankan apa pun dari "Alur satu sisiran", pastikan profil siap: `"profil_selesai": true` di `profil.json` dan tidak ada baris `STATUS: CONTOH` di `PROFIL-CV.md`. Kalau belum, **berhenti**. Jelaskan bahwa profil perlu diisi dulu, lalu mulai "Buat profil". Skrip (`config.py`) juga menolak jalan selama profil masih contoh. **Jangan** mengakalinya dengan mengubah `profil_selesai` sendiri atau memakai variabel `SISIR_IZINKAN_CONTOH`.
 
 ## Buat profil (kalau profil belum siap atau pengguna minta)
-1. Jalankan `python skrip/mulai.py` kalau file belum ada.
+1. Jalankan `python skrip/mulai.py` kalau file belum ada. Kalau ekstensi Claude in Chrome belum tersambung, sebutkan sekali bahwa memasangnya (lalu login sendiri ke LinkedIn, Instagram, Threads) membuat sisir lebih lengkap; ini opsional.
 2. Wawancarai pengguna **sedikit demi sedikit** (2–4 pertanyaan sekali tanya). Mulai dari yang paling menentukan pencarian:
    1. **Bidang dan posisi yang dicari** (mis. data analyst, UI/UX, akuntansi, HR, guru), level (junior/mid/senior), dan peran yang **tidak** mau.
    2. **Lokasi:** kota tinggal, kota yang mau didatangi, kesediaan pindah, sikap terhadap WFH/hybrid/onsite (seberapa penting WFH baginya).
