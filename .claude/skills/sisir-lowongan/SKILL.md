@@ -28,6 +28,18 @@ Sebelum menjalankan apa pun dari "Alur satu sisiran", pastikan profil siap: `"pr
    5. **Gaji minimal** untuk Bursa (boleh dikosongkan), target mulai, lama kontrak, preferensi pemberi kerja.
    6. **Sumber khusus:** akun Instagram info loker, portal karier perusahaan, atau situs komunitas di bidangnya.
    Kalau pengguna punya CV (PDF/DOCX), tawarkan untuk membacanya supaya pertanyaan bagian 3 lebih sedikit.
+
+   **Bentuk pertanyaan.** Untuk pertanyaan yang jawabannya pasti, pakai kartu pilihan (alat `AskUserQuestion`; maksimal 4 pertanyaan per kartu, 2–4 opsi per pertanyaan, `multiSelect: true` kalau jawabannya boleh lebih dari satu). Pengguna selalu bisa memilih "Other" untuk menulis jawaban sendiri, jadi jangan tambahkan opsi "Lainnya". Contoh:
+   - Level: Junior / Mid / Senior (`multiSelect`)
+   - Mode kerja yang mau diterima: WFH / Hybrid / Onsite (`multiSelect`), lalu "Seberapa penting WFH?": Wajib / Sangat diutamakan / Biasa saja
+   - Bersedia pindah kota?: Tidak / Ya, ke kota tertentu / Ya, ke mana saja
+   - Industri yang dihindari: Riba (bank, leasing, asuransi, pinjol) / Rokok / Judi & kripto / Tidak ada (`multiSelect`)
+   - Gaji minimal untuk Bursa: sesuaikan rentangnya dengan level dan kota pengguna, plus "Tanpa batas"
+   - Lama kontrak: ≥12 bulan / Berapa saja / Tetap (permanen) saja
+   - Pemberi kerja yang disukai: Pemerintah & lembaga internasional / Korporat besar / Startup / Tidak masalah (`multiSelect`)
+   - Konfirmasi ringkasan profil (langkah 4): Sudah benar / Ada yang perlu diubah
+
+   Pertanyaan yang jawabannya bebas (bidang dan posisi, kota tinggal, latar belakang, sumber khusus) ditanyakan lewat teks biasa. Kalau alat `AskUserQuestion` tidak tersedia, tanyakan lewat teks dengan opsi bernomor.
 3. Tulis `profil.json` (struktur `profil.contoh.json`; daftar `kata` dicocokkan per kata utuh, `*` = awalan) dan `PROFIL-CV.md` (struktur `PROFIL-CV.contoh.md`, tanpa baris `STATUS: CONTOH`).
    - **Ganti semua daftar contoh** (`kata_kunci`, `kata_relevan`, `peran_dibuang`, `skala_mode`, `di_luar_wilayah`, `saringan_nilai`) sesuai jawaban pengguna. Jangan mewarisi daftar bidang data, kota Jabodetabek, atau saringan riba dari contoh kalau pengguna tidak memintanya.
    - `kata_relevan` harus menangkap judul-judul di bidang pengguna. Cek dengan 10–15 contoh judul lowongan nyata di bidang itu.

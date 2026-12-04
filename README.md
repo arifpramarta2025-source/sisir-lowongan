@@ -43,7 +43,7 @@ Perkiraan waktu: persiapan ±15 menit, satu kali sisir 30–90 menit (sebagian b
 2. **Buka folder ini di Claude Code**, lalu ketik:
    > buat profil
 
-   Claude akan mewawancaraimu, mulai dari bidang dan posisi yang dicari, lalu kota dan WFH, latar belakang, saringan nilai, dan gaji minimal. Hasilnya ditulis ke `profil.json` dan `PROFIL-CV.md`, lalu ringkasannya ditunjukkan untuk kamu konfirmasi. Kamu juga bisa mengisinya sendiri; penjelasan tiap isian ada di [PROFIL.md](PROFIL.md).
+   Claude akan mewawancaraimu, mulai dari bidang dan posisi yang dicari, lalu kota dan WFH, latar belakang, saringan nilai, dan gaji minimal. Pertanyaan yang jawabannya pasti (level, mode kerja, industri yang dihindari, gaji, kontrak) muncul sebagai kartu pilihan yang tinggal diklik, selalu dengan isian "Other" untuk jawaban sendiri. Sisanya cukup diketik. Hasilnya ditulis ke `profil.json` dan `PROFIL-CV.md`, lalu ringkasannya ditunjukkan untuk kamu konfirmasi. Kamu juga bisa mengisinya sendiri; penjelasan tiap isian ada di [PROFIL.md](PROFIL.md).
 
    **Sisir tidak akan jalan sebelum profil selesai.** Isi bawaan `profil.json` hanya contoh (bidang data di Jabodetabek), dan skrip menolak berjalan selama profil masih berstatus contoh. Kalau kamu langsung mengetik "sisir lowongan", Claude akan mengajakmu mengisi profil dulu.
 3. **Sisir pertama**, ketik:
