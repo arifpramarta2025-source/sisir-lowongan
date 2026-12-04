@@ -1,0 +1,12 @@
+const fs=require('fs'); const js=fs.readFileSync(process.argv[2],'utf8');
+const els={}; const el=id=>els[id]||(els[id]={id,innerHTML:'',textContent:'',querySelectorAll:()=>[],appendChild(){} ,setAttribute(){}});
+global.document={getElementById:el,querySelectorAll:()=>[],addEventListener(){}};
+global.navigator={clipboard:{writeText:()=>Promise.resolve()}};
+new Function(js)();
+const n=s=>(s.match(/class="card/g)||[]).length;
+console.log('kartu',n(els.list.innerHTML),'| terkirim',(els.sentList.innerHTML.match(/class="srow"/g)||[]).length,'|',els.sentTitle.textContent);
+console.log('top:',els.top3.innerHTML.replace(/<[^>]+>/g,'').split('\n').join(' ').slice(0,400));
+console.log('sub:',els.sub.innerHTML.slice(0,160));
+console.log('src',(els.src.innerHTML.match(/class="row"/g)||[]).length,'excl',(els.excl.innerHTML.match(/class="row"/g)||[]).length,'pipe',(els.pipe.innerHTML.match(/class="row"/g)||[]).length);
+console.log('urutan:',[...els.list.innerHTML.matchAll(/<h3>(.*?)<\/h3>/g)].slice(0,8).map(m=>m[1]).join(' | '));
+if(els.cadList)console.log('cadangan',n(els.cadList.innerHTML),'| judul:',els.listTitle.textContent,'|',els.cadSum.innerHTML.replace(/<[^>]+>/g,''),'| hidden',els.cadBox.hidden);

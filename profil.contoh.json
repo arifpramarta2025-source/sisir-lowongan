@@ -1,0 +1,67 @@
+{
+  "_petunjuk": "Salin file ini jadi profil.json lalu ubah isinya (atau minta Claude mewawancaraimu: ketik 'buat profil'). Penjelasan tiap bagian ada di PROFIL.md.",
+
+  "nama": "Nama Kamu",
+  "target_mulai": "Jan 2027",
+
+  "pencarian": {
+    "bidang": "data/riset/M&E",
+    "kata_kunci": ["data analyst", "analis data", "statistician", "research analyst", "business intelligence",
+                   "monitoring evaluation", "market research", "insight analyst", "data scientist"],
+    "kata_relevan": ["data", "analy*", "analis*", "statist*", "research*", "riset", "insight*", "intelligence", "planning",
+                     "strateg*", "monitoring", "evaluat*", "m&e", "meal", "scien*", "survey*", "survei", "econom*", "ekonom*", "reporting"],
+    "peran_dibuang": ["engineer", "developer", "programmer", "admin", "administrasi", "data entry", "sales", "account executive",
+                      "intern", "magang", "trainee", "fresh grad", "kasir", "driver", "teknisi", "akuntan", "recruit", "legal",
+                      "design", "desain", "devops", "tester", "helpdesk", "it support", "operator", "manager", "manajer",
+                      "head of", "director", "direktur", "chief", "kepala"],
+    "lokasi_portal": ["Jakarta", "Tangerang Selatan"],
+    "jobstreet_wilayah": "in-Jakarta-Raya"
+  },
+
+  "lokasi": {
+    "nama_wilayah": "Jabodetabek",
+    "skala_mode": [
+      {"nilai": 5,   "kata": ["full wfh", "fully remote", "100% remote", "remote", "work from home", "wfh"]},
+      {"nilai": 4,   "kata": ["hybrid"]},
+      {"nilai": 1,   "kata": ["surabaya", "bandung", "semarang", "yogyakarta", "medan", "makassar", "bali", "malang", "batam",
+                              "balikpapan", "kalimantan", "papua", "sulawesi", "sumatera"]},
+      {"nilai": 1.5, "kata": ["bekasi", "cikarang", "bogor", "karawang"]},
+      {"nilai": 3,   "kata": ["jakarta selatan", "jaksel", "tangerang selatan", "tangsel", "bsd", "serpong", "bintaro",
+                              "kebayoran", "tebet", "scbd", "kuningan", "simatupang", "cilandak"]},
+      {"nilai": 2,   "kata": ["jakarta pusat", "jakarta barat", "jakarta utara", "jakarta timur", "tangerang", "depok"]},
+      {"nilai": 2.5, "kata": ["jakarta", "dki", "indonesia"]}
+    ],
+    "mode_default": 2.5,
+    "di_luar_wilayah": ["surabaya", "bandung", "semarang", "yogyakarta", "sleman", "medan", "makassar", "bali", "denpasar",
+                        "malang", "batam", "balikpapan", "samarinda", "pekanbaru", "palembang", "kalimantan", "papua",
+                        "sulawesi", "sumatera", "aceh", "lombok", "cirebon", "karawang", "purwakarta", "serang", "cilegon",
+                        "solo", "jawa timur", "jawa tengah", "singapore", "kuala lumpur"]
+  },
+
+  "saringan_nilai": [
+    {"nama": "riba (bank/asuransi/pembiayaan/sekuritas)", "aktif": true,
+     "kata": ["bank", "perbankan", "bca", "bni", "bri", "mandiri", "danamon", "cimb", "ocbc", "maybank", "permata", "btn",
+              "asuransi", "insurance", "takaful", "prudential", "allianz", "manulife", "multifinance", "leasing", "kredit",
+              "credit", "pinjam", "lending", "paylater", "sekuritas", "securities", "asset management", "gadai", "pegadaian"]},
+    {"nama": "rokok", "aktif": false, "kata": ["tobacco", "rokok", "sampoerna", "gudang garam", "djarum"]},
+    {"nama": "judi/kripto", "aktif": false, "kata": ["casino", "betting", "kripto", "crypto"]}
+  ],
+
+  "gaji": {
+    "maks_minimal_bursa": 9000000,
+    "patokan": 10000000
+  },
+
+  "skor": {
+    "bobot": {"fit": 35, "lolos": 20, "mode": 20, "emp": 15, "time": 10},
+    "ambang_masuk": 60,
+    "ambang_bursa": 70,
+    "kuota_mingguan": 10,
+    "tenggat_dekat_hari": 7
+  },
+
+  "artefak_bursa": {
+    "slug": "",
+    "url": ""
+  }
+}

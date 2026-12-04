@@ -1,0 +1,112 @@
+---
+name: sisir-lowongan
+description: Sisir lowongan kerja sesuai profil pengguna (profil.json + PROFIL-CV.md), nilai tiap JD dengan skor baku, perbarui tabel kualifikasi, lalu bangun ulang Bursa. Juga untuk membuat profil, mencatat lamaran terkirim, menandai lowongan pilihan, cek lowongan tutup, dan menjelaskan skor. Trigger: buat profil, sisir lowongan, cari loker, update bursa, sudah saya lamar, kenapa skornya, tandai pilihan.
+---
+
+# Sisir lowongan → Tabel kualifikasi → Bursa
+
+Folder kerja = akar repo ini. Di awal setiap sisir, baca `profil.json`, `PROFIL-CV.md`, dan `sumber.md`. Semua angka aturan (bobot, ambang, kuota, gaji, skala mode, daftar kata) dibaca skrip dari `profil.json` lewat `skrip/config.py`. Kalau dokumen ini berbeda dengan `profil.json`, **`profil.json` yang berlaku**.
+
+## Batasan (tidak bisa ditawar)
+- Hanya membaca, menyaring, dan memperbarui. **Jangan melamar, mengirim pesan/email, menyukai, atau mengikuti akun apa pun.**
+- Sumber yang butuh login (postingan LinkedIn, Instagram, Threads) hanya lewat Claude in Chrome dengan sesi pengguna. Kalau tidak tersambung: **lewati dan sebutkan di laporan. Jangan meminta password.**
+- **Kalau Chrome tersambung, media sosial dan portal riset/NGO di `sumber.md` wajib disisir.** Jangan dilewati demi cepat. Sumber hanya boleh dilewati karena hambatan nyata (tidak tersambung, CAPTCHA, anti-bot), dan alasannya ditulis di laporan.
+- Hanya JD yang terbaca **utuh** yang dinilai dan masuk tabel. Jangan menilai dari judul atau potongan.
+- Status tutup di tabel hanya diubah setelah pengguna menyetujui daftarnya.
+- Artefak Bursa diperbarui di tempat. Kalau tidak bisa diubah, **jangan membuat artefak baru**: simpan `bursa/index.html` dan laporkan.
+
+## Buat profil (kalau `profil.json`/`PROFIL-CV.md` belum diisi atau pengguna minta)
+1. Jalankan `python skrip/mulai.py` kalau file belum ada.
+2. Wawancarai pengguna **sedikit demi sedikit** (2–4 pertanyaan sekali tanya), mengikuti urutan `PROFIL.md`:
+   - pendidikan, pengalaman, keahlian, portofolio terkuat, yang belum dimiliki
+   - bidang dan judul posisi yang dicari, peran yang tidak dicari
+   - kota tinggal, kesediaan pindah, sikap terhadap WFH/hybrid/onsite
+   - saringan nilai: industri yang tidak mau dimasuki (riba, rokok, dll.)
+   - gaji minimal untuk Bursa, target mulai, lama kontrak, preferensi pemberi kerja
+   - akun Instagram, portal, atau kata kunci khusus yang ingin disisir
+3. Tulis `profil.json` (ikuti struktur `profil.contoh.json`; daftar `kata` per kata utuh, `*` = awalan) dan `PROFIL-CV.md` (ikuti `PROFIL-CV.contoh.md`). Perbarui juga `sumber.md`.
+4. Sesuaikan `skala_mode` dengan kota pengguna: WFH dan remote di atas, lalu lokasi dekat rumah dapat nilai tinggi dan lokasi jauh dapat nilai rendah. Isi `di_luar_wilayah` dengan kota yang tidak mau didatangi.
+5. Uji: `python -c "import sys; sys.path.insert(0,'skrip'); import config"` harus jalan tanpa galat. Tunjukkan ringkasan profil ke pengguna untuk dikonfirmasi.
+
+## Aturan tabel kualifikasi (`data/tabel_kualifikasi.csv`)
+- Memuat **semua** lowongan yang JD-nya terbaca utuh: buka, tutup, gugur, sudah dilamar. **Tidak ada filter gaji**; gaji hanya dicatat.
+- Tidak masuk tabel: yang gugur di saringan awal (`gugur_awal.csv`) dan duplikat (kolom `kunci`; baris "KEMUNGKINAN duplikat" diputuskan manual).
+- `hasil`:
+  1. `Gugur: <alasan>` kategoris, tanpa skor (`config.ALASAN_GUGUR`):
+     - bukan bidang
+     - syarat knockout (melewati batas di `PROFIL-CV.md`: tahun pengalaman, S2, bahasa, domain)
+     - di luar wilayah
+     - saringan nilai yang aktif di `profil.json`, termasuk kalau baru ketahuan dari JD (mis. anak usaha bank)
+     - vendor outsourcing/IT
+     - gig/paruh waktu, termasuk retainer tanpa jam minimum
+     - pemberi kerja anonim
+     - magang/fresh grad, kecuali pengguna memang mencarinya
+  2. Diskor: total = Σ(bobot × nilai)/5, nilai tiap komponen 1–5, dibulatkan 0,5. Lolos ≤ 2 → total × 0,6.
+     - **fit**: kemiripan tugas dengan portofolio di `PROFIL-CV.md`.
+     - **lolos**: 5 = semua syarat wajib terpenuhi; 2,5 = satu syarat wajib substansial belum ada; ≤2 = hampir pasti tidak lolos.
+     - **mode**: biarkan skrip menghitungnya dari lokasi (skala di `profil.json`). Isi manual hanya kalau JD menyebut mode yang tidak terbaca dari teks lokasi (mis. "WFH penuh" di badan JD).
+     - **emp**: sesuai preferensi pemberi kerja di `PROFIL-CV.md`.
+     - **time**: tenggat cukup, waktu mulai dan lama kontrak sesuai target.
+     **Masuk** kalau skor ≥ `ambang_masuk`.
+  3. `Dilamar <skor>` (dengan `dilamar = ya`) atau status `Sudah tutup (...)`.
+
+## Aturan Bursa (dibangun otomatis oleh `skrip/bangun_bursa.py`)
+Tampil kalau semua terpenuhi:
+- hasil Masuk **dan** skor ≥ `ambang_bursa`
+- belum dilamar
+- belum tutup dan tenggat belum lewat
+- batas atas gaji ≥ `gaji.maks_minimal_bursa`, atau gaji tidak disebut
+- punya teks kartu di `data/bursa_teks.json`
+
+Teks kartu (singkat, bahasa pengguna) memuat `pos, org, tipe, lok, mode, kontrak, deadline, iso, email, subj, alasan, gap, aksi`:
+- `alasan`: kenapa cocok
+- `gap`: syarat yang belum terpenuhi; catatan saringan nilai kalau ragu
+- `aksi`: saran konkret untuk CV/lamaran
+
+Isi `tipe` dengan pola tetap, karena dipakai tombol filter: "Swasta besar (<sektor>)", "Konsultan Big 4", "Pemerintah", "NGO/organisasi internasional", "Startup", "Swasta menengah (<sektor>)".
+
+Urutan apply:
+1. **Pilihan pengguna:** `"pilihan": true` di teks kartunya, selalu paling atas.
+2. Tenggat ≤ `tenggat_dekat_hari`, di dalamnya urut skor.
+3. Skor tertinggi.
+
+`kuota_mingguan` teratas jadi "Lowongan minggu ini", sisanya "Cadangan".
+
+**Tanda pilihan:** kalau ada lowongan dengan skor ≥ ambang Bursa yang jatuh ke Cadangan padahal sangat sesuai preferensi kuat pengguna (mis. WFH bagi yang sangat suka WFH), **tawarkan** di laporan untuk ditandai pilihan. Pasang tanda hanya setelah pengguna setuju. Jangan menaikkan skornya. Awali `alasan` dengan "Dipilih: <alasan singkat>. ".
+
+## Alur satu sisiran
+1. **Sisir API:** `python skrip/sisir_api.py <tanggal terakhir disisir dari sumber.md, YYYY-MM-DD>`. Untuk sisir pertama, pakai tanggal 14 hari lalu.
+2. **Masukan manual:** baca semua file di `masukan/` (poster, PDF, teks berisi tautan), simpan ke `sisir/YYYYMMDD/mentah_masukan.json`, lalu pindahkan filenya ke `masukan/sudah/`.
+3. **Sisir browser:** Jobstreet, Glints, portal riset/NGO, lalu media sosial (lihat `skrip/browser/catatan_browser.md`). Simpan sebagai `sisir/YYYYMMDD/mentah_<sumber>.json`.
+   - Sebelum menilai temuan media sosial, cek dulu di tabel. Kalau iklan lama diposting ulang, perbarui `status_lowongan` baris yang ada, jangan buat baris baru.
+4. **Gabung + saringan awal:** `python skrip/gabung.py sisir/YYYYMMDD`. Putuskan baris "KEMUNGKINAN duplikat". Periksa sekilas `gugur_awal.csv`: kata yang terlalu luas di profil bisa membuang lowongan yang bagus. Laporkan kalau ada.
+5. **Ambil JD:** `python skrip/ambil_jd.py sisir/YYYYMMDD/kandidat.csv` → `jd.json`. JD yang tidak terambil utuh: buka di browser. Kalau tetap tidak bisa, catat di laporan dan jangan dinilai.
+6. **Nilai** setiap JD utuh → `sisir/YYYYMMDD/penilaian.json` (format di kepala `skrip/tambah_tabel.py`), termasuk teks kartu Bursa untuk skor ≥ `ambang_masuk`.
+7. `python skrip/tambah_tabel.py sisir/YYYYMMDD/penilaian.json`.
+8. `python skrip/cek_tutup.py` (laporan saja) → `sisir/YYYYMMDD/cek_tutup.csv`.
+   - Glints, Instagram, Threads, dan email berstatus "tidak bisa dicek". Periksa yang penting di browser.
+   - Minta persetujuan pengguna. Setelah disetujui, tandai per baris (`status_lowongan` = "Sudah tutup (cek DD Mon)"). Pakai `--terapkan` hanya kalau seluruh daftar memang benar.
+9. `python skrip/bangun_bursa.py` lalu `python skrip/buat_xlsx.py`.
+   - Uji (kalau ada Node.js): salin isi `<script>` terakhir `bursa/index.html` ke file sementara, lalu `node skrip/uji_halaman.js <file>`.
+10. **Terbitkan** (kalau pengguna memakai artefak claude.ai):
+    - Kalau `artefak_bursa.slug` kosong, buat artefak baru dari `bursa/index.html` dengan judul "Bursa Lowongan <nama>", lalu simpan slug dan url-nya ke `profil.json`.
+    - Kalau slug sudah ada, perbarui artefak yang sama.
+    - Kalau alat artefak tidak tersedia, cukup beri tahu lokasi `bursa/index.html`.
+11. Perbarui "Terakhir disisir" di `sumber.md`.
+
+## Kalau pengguna bilang sudah melamar
+- Di tabel: `dilamar = ya`, `hasil = Dilamar <skor>`.
+- Tambahkan entri di `data/terkirim.json` → `terkirim`: `{nama, skor, tgl (YYYY-MM-DD), st (status singkat), html (catatan)}`. Kalau tanggal tidak disebut, pakai hari ini dan sebutkan.
+- Lalu langkah 9–10.
+
+## Kalau pengguna tanya kenapa skornya sekian
+Tampilkan tabel lima komponen (bobot, nilai, alasan dari JD) dan hitungannya. Sebut komponen yang paling menekan dan apa yang bisa menaikkannya. Jangan mengubah nilai kecuali pengguna memberi fakta baru tentang dirinya. Kalau ada, perbarui juga `PROFIL-CV.md`.
+
+## Laporan akhir
+- jumlah iklan baru per sumber
+- jumlah Masuk/Gugur
+- lowongan baru di "minggu ini" dan Cadangan (dengan skor)
+- lowongan yang keluar dari Bursa dan alasannya
+- daftar terdeteksi tutup yang menunggu persetujuan (pisahkan yang salah baca)
+- lowongan yang ditawarkan untuk ditandai pilihan
+- sumber yang dilewati dan sebabnya (hanya hambatan nyata)

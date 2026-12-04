@@ -1,0 +1,257 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>__JUDUL_TAB__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Halaman ini DIBANGUN OTOMATIS oleh skrip/bangun_bursa.py dari tabel kualifikasi. Jangan edit langsung. */
+:root{
+  --bg:#F3F5F4; --surface:#FFFFFF; --ink:#16251F; --muted:#5B6B64; --line:#DCE3DF;
+  --accent:#0F6B57; --accent-soft:#DDEFE9; --warn:#A65A00; --warn-soft:#FBEBD6; --bad:#A33A3A; --bad-soft:#F6E0E0;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1714; --surface:#16211D; --ink:#E4ECE8; --muted:#97A8A0; --line:#2A3833;
+  --accent:#5CC7A8; --accent-soft:#183A31; --warn:#F0A64A; --warn-soft:#3A2A14; --bad:#F08A8A; --bad-soft:#3B1E1E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1714; --surface:#16211D; --ink:#E4ECE8; --muted:#97A8A0; --line:#2A3833;
+  --accent:#5CC7A8; --accent-soft:#183A31; --warn:#F0A64A; --warn-soft:#3A2A14; --bad:#F08A8A; --bad-soft:#3B1E1E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px;display:flex;flex-direction:column;gap:20px}
+h1{font:800 1.75rem/1.15 var(--display);margin:0;text-wrap:balance}
+h2{font:600 1.15rem/1.2 var(--display);margin:8px 0 0}
+.sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+.top3{display:flex;flex-direction:column;gap:8px;background:var(--accent-soft);border-radius:12px;padding:14px 16px}
+.top3 b{font-family:var(--display)}
+.top3 ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 .9rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.chip:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.card.ko{opacity:.8}
+.head{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+.rank{font:500 .8rem var(--mono);color:var(--muted);padding-top:3px}
+.ttl{min-width:0}
+.ttl h3{font:600 1.05rem/1.25 var(--display);margin:0}
+.ttl .org{color:var(--muted);font-size:.9rem}
+.score{font:800 1.6rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--accent);text-align:right}
+.score small{display:block;font:500 .65rem var(--mono);color:var(--muted);letter-spacing:.06em}
+.ko .score{color:var(--bad)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.8rem;padding:2px 8px;border-radius:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.tag.dl{font-family:var(--mono);font-size:.75rem}
+.tag.urgent{background:var(--warn-soft);color:var(--warn);border-color:transparent;font-weight:600}
+.tag.wfh{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.tag.koTag{background:var(--bad-soft);color:var(--bad);border-color:transparent;font-weight:600}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bar{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bar span{font:500 .62rem var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.fill{height:100%;background:var(--accent)}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:.92rem}
+.dl-grid{display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:.93rem}
+.dl-grid p{margin:0}
+.dl-grid b{font-family:var(--display);font-weight:600}
+.apply{display:inline-block;font-weight:600;color:var(--accent);text-decoration:none;font-size:.93rem}
+.apply:hover{text-decoration:underline}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600;border-radius:8px;padding:10px 14px;min-width:0}
+.btn .u{font:500 .72rem var(--mono);opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mailbox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px dashed var(--accent);border-radius:8px;padding:8px 12px;font-size:.93rem}
+.copy{font:600 .85rem var(--body);border:1px solid var(--accent);background:none;color:var(--accent);border-radius:6px;padding:4px 10px;cursor:pointer}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+.mini .row{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.mini .row:last-child{border-bottom:0}
+.mini .row b{font-family:var(--display);font-weight:600}
+.mini .st{font:500 .75rem var(--mono);color:var(--warn)}
+.mini p{margin:0;color:var(--muted);font-size:.92rem}
+.sent{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:2px 14px}
+.srow{border-top:1px solid var(--line);padding:0}
+.srow:first-child{border-top:0}
+.srow summary{display:flex;justify-content:space-between;gap:10px;padding:9px 0;cursor:pointer;list-style:none;font-size:.92rem;color:var(--ink);font-weight:400}
+.srow summary::-webkit-details-marker{display:none}
+.srow summary::after{content:"+";color:var(--muted);font-weight:600}
+.srow[open] summary::after{content:"–"}
+.sn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd{font:500 .75rem var(--mono);color:var(--muted);white-space:nowrap;padding-top:2px}
+.sx{padding:0 0 10px;display:flex;flex-direction:column;gap:2px}
+.sx .st{font:500 .75rem var(--mono);color:var(--warn)}
+.sx p{margin:0;color:var(--muted);font-size:.9rem}
+.method{font-size:.92rem;color:var(--muted)}
+.cadangan{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.cadangan>summary{cursor:pointer;font:600 1.05rem/1.3 var(--display);margin-bottom:12px}
+.cadangan>summary small{font:400 .88rem/1.3 var(--body,inherit);color:var(--muted);margin-left:6px}
+.method table{border-collapse:collapse;width:100%;margin-top:8px}
+.method td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.method td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.method td:nth-child(2){font-family:var(--mono);color:var(--ink)}
+.method p{max-width:75ch}
+@media (min-width:1000px){
+  .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .mini .row{border-bottom:1px solid var(--line)}
+  .mini .row:last-child,.mini .row:nth-last-child(2):nth-child(odd){border-bottom:0}
+  .mini .row:only-child{grid-column:1/-1}
+  .top3 ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+@media (min-width:1500px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{max-width:1440px}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 id="judul"></h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <section class="top3" aria-label="Prioritas minggu ini">
+    <b>Kirim duluan</b>
+    <ol id="top3"></ol>
+  </section>
+
+  <h2>Tawaran masuk</h2>
+  <div class="mini" id="tawaran"></div>
+
+  <h2 id="sentTitle">Lamaran terkirim</h2>
+  <div class="chips" role="group" aria-label="Urutkan lamaran terkirim" style="margin-bottom:8px">
+    <button class="chip" aria-pressed="true" data-sort="t">Tanggal terbaru</button>
+    <button class="chip" aria-pressed="false" data-sort="s">Skor tertinggi</button>
+    <button class="chip" aria-pressed="false" data-sort="n">Nama A–Z</button>
+  </div>
+  <div class="sent" id="sentList"></div>
+
+  <h2 id="listTitle">Lowongan minggu ini</h2>
+  <div class="chips" role="group" aria-label="Urutkan lowongan">
+    <button class="chip" aria-pressed="true" data-o="apply">Urutan apply</button>
+    <button class="chip" aria-pressed="false" data-o="dl">Tutup duluan</button>
+    <button class="chip" aria-pressed="false" data-o="skor">Skor tertinggi</button>
+    <button class="chip" aria-pressed="false" data-o="nama">Nama A–Z</button>
+  </div>
+  <div class="chips" role="group" aria-label="Filter">
+    <button class="chip" id="f-all" aria-pressed="true" data-f="all">Semua</button>
+    <button class="chip" id="f-ok" aria-pressed="false" data-f="ok">Layak apply</button>
+    <button class="chip" id="f-kg" aria-pressed="false" data-f="kg">Konglomerasi</button>
+    <button class="chip" id="f-b4" aria-pressed="false" data-f="b4">Big 4</button>
+    <button class="chip" id="f-wfh" aria-pressed="false" data-f="wfh">Full WFH</button>
+    <button class="chip" id="f-soon" aria-pressed="false" data-f="soon">Tutup ≤ 14 hari</button>
+  </div>
+
+  <div class="list" id="list"></div>
+  <details class="cadangan" id="cadBox"><summary id="cadSum">Cadangan</summary><div class="list" id="cadList"></div></details>
+
+  <h2>Sumber yang sudah disisir</h2>
+  <div class="mini" id="src"></div>
+
+  <h2>Pantau, belum buka</h2>
+  <div class="mini" id="pipe"></div>
+
+  <h2>Dikeluarkan</h2>
+  <div class="mini" id="excl"></div>
+
+  <details class="method">
+    <summary>Cara skor dihitung</summary>
+    <table id="metodeTabel"></table>
+    <p id="metodeTeks"></p>
+  </details>
+</div>
+
+<script>
+const D=/*__DATA__*/;
+const TODAY=new Date(D.meta.tanggal_iso+"T00:00:00+07:00");
+const now=new Date(); const ref=now>TODAY?now:TODAY;
+const days=iso=>iso?Math.ceil((new Date(iso+"T23:59:00+07:00")-ref)/864e5):null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>String(n).replace(".",",");
+const L={fit:"Fit",lolos:"Lolos",mode:"Mode",emp:"Pemberi",time:"Timing"};
+document.getElementById("sub").innerHTML=D.meta.sub;
+document.getElementById("judul").textContent=D.meta.judul;
+document.getElementById("metodeTabel").innerHTML=D.meta.metode.baris.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}%</td><td>${esc(r[2])}</td></tr>`).join("");
+document.getElementById("metodeTeks").textContent=D.meta.metode.teks;
+const host=u=>{try{const x=new URL(u);return x.host.replace(/^www\./,"")+x.pathname.replace(/\/$/,"")}catch(e){return u}};
+const NAMA={kalibrr:"Kalibrr",linkedin:"LinkedIn",jobstreet:"Jobstreet",indeed:"Indeed",himalayas:"Himalayas",threads:"Threads",prospera:"Prospera",deloitte:"Deloitte",astra:"Portal Astra",dealls:"Dealls",kitalulus:"Kitalulus"};
+const via=u=>{const p=host(u).split("/")[0].split(".").filter(x=>!["www","com","co","id","or","org","app","io","net","jobs","careers","career","recruitment"].includes(x));const k=p.find(x=>NAMA[x])||p[0]||"Lowongan";return NAMA[k]||k};
+document.getElementById("top3").innerHTML=D.items.filter(it=>!it.ko&&!it.opsional).slice(0,4).map(it=>{
+  const d=it.iso?`, tutup ${it.deadline.split(" ").slice(0,2).join(" ")}`:"";
+  const a=it.link?` <a class="apply" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(via(it.link))} ↗</a>`:` Email ${esc(it.email)}`;
+  return `<li>${esc(it.pos)} – ${esc(it.org)} (skor ${fmt(it.total)}${d}).${a}</li>`;}).join("");
+document.getElementById("tawaran").innerHTML=D.tawaran.map(t=>`<div class="row"><b>${esc(t.judul)}</b><span class="st">${esc(t.status)}</span><p>${esc(t.teks)}</p></div>`).join("")||`<div class="row"><p>Belum ada.</p></div>`;
+document.getElementById("sentTitle").textContent=`Lamaran terkirim (${D.terkirim.length})`;
+const dm=iso=>{const m=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];const [y,mo,dd]=iso.split("-");return `${+dd} ${m[+mo-1]}`};
+document.getElementById("sentList").innerHTML=D.terkirim.map(r=>`<details class="srow" data-s="${r.skor}" data-t="${r.tgl}" data-n="${esc(r.nama)}"><summary><span class="sn">${esc(r.nama)}</span><span class="sd">${fmt(r.skor)} · ${dm(r.tgl)}</span></summary><div class="sx"><span class="st">${esc(r.st)}</span><p>${r.html}</p></div></details>`).join("");
+function card(it,i){
+  const d=days(it.iso);
+  const dlTxt=d===null?it.deadline:(d<0?"Sudah tutup":`${it.deadline.split(" ").slice(0,2).join(" ")} · ${d} hari`);
+  const tags=[
+    `<span class="tag dl ${d!==null&&d<=8&&d>=0?'urgent':''}">${esc(dlTxt)}</span>`,
+    `<span class="tag ${it.wfh?'wfh':''}">${esc(it.mode)}</span>`,
+    `<span class="tag">${esc(it.lok)}</span>`,
+    it.ko?`<span class="tag koTag">Syarat wajib tak terpenuhi</span>`:"",
+    it.opsional?`<span class="tag urgent">Opsional, tenggat dekat</span>`:""
+  ].join("");
+  const bars=Object.keys(L).map(k=>`<div class="bar"><span>${L[k]}</span><div class="track"><div class="fill" style="width:${it.s[k]/5*100}%"></div></div></div>`).join("");
+  const how=it.link?`<a class="btn" href="${esc(it.link)}" target="_blank" rel="noopener"><span>Buka lowongan ↗</span><span class="u">${esc(host(it.link))}</span></a>`
+    :`<div class="mailbox"><span>Kirim CV ke <b>${esc(it.email)}</b>, subjek "${esc(it.subj)}"</span><button class="copy" id="copy-${i}" data-v="${esc(it.email)}">Salin email</button></div>`;
+  return `<article class="card ${it.ko?'ko':''}">
+    <div class="head"><div class="rank">#${i+1}</div>
+      <div class="ttl"><h3>${esc(it.pos)}</h3><div class="org">${esc(it.org)} · ${esc(it.tipe)}</div></div>
+      <div class="score">${fmt(it.total)}<small>SKOR</small></div></div>
+    <div class="tags">${tags}</div>
+    <div class="bars" aria-label="Rincian skor">${bars}</div>
+    <div>${how}</div>
+    <details><summary>Alasan, gap, dan saran</summary>
+      <div class="dl-grid">
+        <p><b>Kenapa cocok.</b> ${esc(it.alasan)}</p>
+        <p><b>Gap.</b> ${esc(it.gap)}</p>
+        <p><b>Saran.</b> ${esc(it.aksi)}</p>
+        <p><b>Kontrak.</b> ${esc(it.kontrak)}</p>
+      </div></details>
+  </article>`;
+}
+let F="all",O="apply";
+function render(){
+  const L2=D.items.map((it,i)=>({it,i})).filter(({it})=>{
+    const d=days(it.iso);
+    if(F==="ok")return !it.ko;
+    if(F==="wfh")return it.wfh;
+    if(F==="b4")return it.tipe==="Konsultan Big 4";
+    if(F==="kg")return it.tipe.startsWith("Swasta besar (");
+    if(F==="soon")return d!==null&&d>=0&&d<=14;
+    return true;});
+  const dk=it=>{const d=days(it.iso);return d===null?1e5:d<0?2e5:d;};
+  if(O==="dl")L2.sort((a,b)=>(dk(a.it)-dk(b.it))||(a.i-b.i));
+  else if(O==="skor")L2.sort((a,b)=>(b.it.total-a.it.total)||(a.i-b.i));
+  else if(O==="nama")L2.sort((a,b)=>a.it.org.localeCompare(b.it.org,"id")||a.it.pos.localeCompare(b.it.pos,"id"));
+  const W=L2.filter(({it})=>it.minggu), K=L2.filter(({it})=>!it.minggu);
+  document.getElementById("listTitle").textContent=`Lowongan minggu ini (${D.items.filter(it=>it.minggu).length})`;
+  document.getElementById("list").innerHTML=W.map(({it,i})=>card(it,i)).join("")||`<p class="sub">Tidak ada lowongan minggu ini untuk filter ini.</p>`;
+  document.getElementById("cadList").innerHTML=K.map(({it,i})=>card(it,i)).join("");
+  document.getElementById("cadSum").innerHTML=`Cadangan: ${K.length} lowongan <small>skor ≥${D.meta.ambang}; buka kalau kuota minggu ini sudah terkirim</small>`;
+  document.getElementById("cadBox").hidden=!K.length;
+}
+document.querySelectorAll(".chip[data-o]").forEach(b=>b.addEventListener("click",()=>{
+  O=b.dataset.o; document.querySelectorAll(".chip[data-o]").forEach(x=>x.setAttribute("aria-pressed",x===b)); render();}));
+document.querySelectorAll(".chip[data-f]").forEach(b=>b.addEventListener("click",()=>{
+  F=b.dataset.f; document.querySelectorAll(".chip[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); render();}));
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".copy"); if(!b)return;
+  navigator.clipboard.writeText(b.dataset.v).then(()=>{b.textContent="Tersalin"}).catch(()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling.querySelector("b")||b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);});
+});
+document.getElementById("pipe").innerHTML=D.pipe.map(p=>`<div class="row"><b>${esc(p[0])}</b><span class="st">${esc(p[1])}</span><p>${esc(p[2])}${p[3]?` <a class="apply" href="${esc(p[3])}" target="_blank" rel="noopener">Sumber ↗</a>`:""}</p></div>`).join("");
+document.getElementById("src").innerHTML=(D.src||[]).map(p=>`<div class="row"><b>${esc(p[0])}</b><span class="st">${esc(p[1])}</span><p>${esc(p[2])}</p></div>`).join("");
+document.getElementById("excl").innerHTML=D.excl.map(p=>`<div class="row"><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join("");
+render();
+{const box=document.getElementById("sentList");
+ document.querySelectorAll("[data-sort]").forEach(b=>b.addEventListener("click",()=>{
+  const k=b.dataset.sort; document.querySelectorAll("[data-sort]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  const rows=[...box.querySelectorAll(".srow")];
+  rows.sort((a,c)=>k==="s"?(+c.dataset.s)-(+a.dataset.s):k==="t"?c.dataset.t.localeCompare(a.dataset.t):a.dataset.n.localeCompare(c.dataset.n,"id"));
+  rows.forEach(r=>box.appendChild(r));
+ }));}
+</script>
+
+</body></html>

@@ -1,0 +1,24 @@
+# Data pribadi tiap pengguna: jangan pernah di-commit
+profil.json
+PROFIL-CV.md
+sumber.md
+data/
+sisir/
+masukan/
+bursa/index.html
+bursa/build_terakhir.json
+bursa/perlu_teks.csv
+tabel_kualifikasi.xlsx
+*.pdf
+*.docx
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Lain-lain
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
