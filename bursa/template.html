@@ -117,6 +117,9 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:.92rem}
   <h2>Tawaran masuk</h2>
   <div class="mini" id="tawaran"></div>
 
+  <h2 id="progTitle">Lamaran berproses</h2>
+  <div class="mini" id="proses"></div>
+
   <h2 id="sentTitle">Lamaran terkirim</h2>
   <div class="chips" role="group" aria-label="Urutkan lamaran terkirim" style="margin-bottom:8px">
     <button class="chip" aria-pressed="true" data-sort="t">Tanggal terbaru</button>
@@ -180,7 +183,10 @@ document.getElementById("top3").innerHTML=D.items.filter(it=>!it.ko&&!it.opsiona
   const a=it.link?` <a class="apply" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(via(it.link))} ↗</a>`:` Email ${esc(it.email)}`;
   return `<li>${esc(it.pos)} – ${esc(it.org)} (skor ${fmt(it.total)}${d}).${a}</li>`;}).join("");
 document.getElementById("tawaran").innerHTML=D.tawaran.map(t=>`<div class="row"><b>${esc(t.judul)}</b><span class="st">${esc(t.status)}</span><p>${esc(t.teks)}</p></div>`).join("")||`<div class="row"><p>Belum ada.</p></div>`;
-document.getElementById("sentTitle").textContent=`Lamaran terkirim (${D.terkirim.length})`;
+const PROSES=D.terkirim.filter(r=>r.tahap);D.terkirim=D.terkirim.filter(r=>!r.tahap);
+document.getElementById("progTitle").textContent=`Lamaran berproses (${PROSES.length})`;
+document.getElementById("proses").innerHTML=PROSES.map(r=>`<div class="row"><b>${esc(r.nama)}</b><span class="st">${esc(r.tahap)}</span><p>${r.html}</p></div>`).join("")||`<div class="row"><p>Belum ada yang lolos ke tahap berikutnya.</p></div>`;
+document.getElementById("sentTitle").textContent=`Lamaran terkirim (${D.terkirim.length+PROSES.length})`+(PROSES.length?` · ${PROSES.length} berproses (di atas), ${D.terkirim.length} menunggu kabar`:"");
 const dm=iso=>{const m=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];const [y,mo,dd]=iso.split("-");return `${+dd} ${m[+mo-1]}`};
 document.getElementById("sentList").innerHTML=D.terkirim.map(r=>`<details class="srow" data-s="${r.skor}" data-t="${r.tgl}" data-n="${esc(r.nama)}"><summary><span class="sn">${esc(r.nama)}</span><span class="sd">${fmt(r.skor)} · ${dm(r.tgl)}</span></summary><div class="sx"><span class="st">${esc(r.st)}</span><p>${r.html}</p></div></details>`).join("");
 function card(it,i){

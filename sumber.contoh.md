@@ -34,6 +34,13 @@ Kata kunci untuk portal ada di `profil.json` (`pencarian.kata_kunci`), bukan di 
 
 Terakhir disisir media sosial: -
 
+## Akun pemberi kerja langsung (opsional)
+Untuk instansi pemerintah atau lembaga yang rekrutmennya diumumkan di akun unit kerja (direktorat, dinas, biro) dan sering hanya buka 3–7 hari. Kumpulkan akun unitnya dari tag di postingan akun induk. Cara membacanya ada di `skrip/browser/catatan_browser.md`.
+
+**Instagram (akun unit kerja):** @contoh_direktorat · @contoh_dinas
+
+Terakhir disisir: -
+
 ## Portal karier perusahaan yang dipantau
 (nama — URL)
 -

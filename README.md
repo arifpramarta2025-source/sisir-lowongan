@@ -90,10 +90,11 @@ Rincian alur untuk Claude ada di `.claude/skills/sisir-lowongan/SKILL.md`.
 | `bursa/index.html` | Bursa hasil generate | **tidak** |
 
 ## Batasan dan catatan
-- **Pakai dengan wajar dan atas tanggung jawabmu sendiri.** Alat ini membaca halaman lowongan publik dan, kalau kamu izinkan, akun media sosialmu lewat browser. Beberapa situs (mis. LinkedIn, Instagram) membatasi pengambilan data otomatis dalam ketentuan layanannya. Jangan menyisir terlalu sering (cukup seminggu sekali) dan jangan menyebarkan ulang data yang diambil.
+- **Pakai dengan wajar dan atas tanggung jawabmu sendiri.** Alat ini membaca halaman lowongan publik dan, kalau kamu izinkan, akun media sosialmu lewat browser. Beberapa situs (mis. LinkedIn, Instagram) membatasi pengambilan data otomatis dalam ketentuan layanannya. Jangan menyisir terlalu sering (sisir lengkap cukup seminggu sekali; kalau perlu, tambahkan satu sisiran ringan di tengah minggu khusus untuk beberapa akun pemberi kerja yang jendela pendaftarannya pendek) dan jangan menyebarkan ulang data yang diambil.
 - Sumber yang butuh login hanya dibaca lewat Claude in Chrome dengan sesimu sendiri. Kalau ekstensi tidak tersambung, sumber itu dilewati dan disebut di laporan.
 - Jobstreet menolak unduhan langsung untuk halaman pencarian, jadi dibaca lewat browser bawaan Claude.
-- Status tutup untuk lowongan Glints, Instagram, dan Threads tidak bisa dicek otomatis. Claude memeriksanya di browser.
+- Status tutup untuk lowongan Glints, Instagram, dan Threads tidak bisa dicek otomatis. Claude memeriksanya di browser (untuk Glints, dari field `status` di data halaman).
+- Lamaran yang lanjut ke tahap berikutnya (form, tes, wawancara) ditampilkan terpisah di bagian "Lamaran berproses" di Bursa. Cukup bilang ke Claude, mis. "lamaran X diundang wawancara tanggal ...".
 - Penilaian dibuat oleh AI dari JD dan profilmu. Pakai sebagai bahan pertimbangan, bukan keputusan akhir.
 
 ## Lisensi

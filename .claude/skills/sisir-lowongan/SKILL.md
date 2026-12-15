@@ -122,6 +122,12 @@ Urutan apply:
 - Tambahkan entri di `data/terkirim.json` → `terkirim`: `{nama, skor, tgl (YYYY-MM-DD), st (status singkat), html (catatan)}`. Kalau tanggal tidak disebut, pakai hari ini dan sebutkan.
 - Lalu langkah 9–10.
 
+## Kalau lamaran lanjut ke tahap berikutnya
+Contoh: dihubungi HR, diminta isi form, tes, atau wawancara.
+- Isi field `"tahap"` di entri lamaran itu, mis. `"Wawancara selesai (15 Des) · menunggu pengumuman"`. Perbarui juga `st` dan `html` (jadwal, tempat, berkas yang dibawa, kapan follow-up).
+- Entri ber-`tahap` tampil di bagian "Lamaran berproses" di Bursa, terpisah dari "Lamaran terkirim". Judul "Lamaran terkirim" tetap menghitung total semua lamaran.
+- Lalu langkah 9–10.
+
 ## Kalau pengguna tanya kenapa skornya sekian
 Tampilkan tabel lima komponen (bobot, nilai, alasan dari JD) dan hitungannya. Sebut komponen yang paling menekan dan apa yang bisa menaikkannya. Jangan mengubah nilai kecuali pengguna memberi fakta baru tentang dirinya. Kalau ada, perbarui juga `PROFIL-CV.md`.
 
