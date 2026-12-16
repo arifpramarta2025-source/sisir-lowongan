@@ -1,6 +1,8 @@
 // Jobstreet: hasil pencarian tidak bisa diambil dengan curl (Cloudflare 403), jadi dibaca lewat browser bawaan.
 // Cara pakai (oleh Claude):
 //   1. navigate ke https://id.jobstreet.com/id/<kata-kunci>-jobs/<wilayah dari profil.json: pencarian.jobstreet_wilayah>?daterange=7&sortmode=ListedDate&page=N
+//      (ulangi untuk setiap wilayah di daftar; kalau wilayah sudah memuat ?distance=10, sambung sisanya dengan &.
+//      Untuk wilayah tambahan cukup 3–4 kata kunci utama supaya tidak cepat kena 429 Cloudflare)
 //      (kata kunci: spasi jadi tanda hubung, mis. data-analyst; lihat sumber.md)
 //   2. jalankan isi file ini dengan javascript_tool -> array baris
 //   3. kumpulkan semua halaman, simpan sebagai sisir/YYYYMMDD/mentah_jobstreet.json (format sama dengan sisir_api.py)

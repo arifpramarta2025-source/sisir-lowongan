@@ -26,9 +26,11 @@ Nama muncul di judul tab Bursa. `target_mulai` (mis. "Jan 2027") muncul di judul
 | `bidang` | nama bidang, dipakai di laporan dan alasan gugur (mis. "data/riset/M&E", "keuangan", "UI/UX") |
 | `kata_kunci` | kata yang dicari di portal; makin banyak, makin lama sisirnya |
 | `kata_relevan` | judul lowongan harus memuat salah satu kata ini; kalau tidak, dibuang di saringan awal |
-| `peran_dibuang` | judul yang memuat kata ini dibuang (mis. magang, sales, manajer) |
+| `peran_dibuang` | judul yang memuat kata ini selalu dibuang (mis. magang, engineer, manajer) |
+| `peran_lunak` | judul yang memuat kata ini dibuang **kecuali** juga memuat salah satu `kata_analis` (mis. "Sales Data Analyst" tetap lolos, "Sales Executive" dibuang) |
+| `kata_analis` | kata penyelamat untuk `peran_lunak` |
 | `lokasi_portal` | kota untuk pencarian Indeed/LinkedIn; kota pertama dipakai untuk LinkedIn |
-| `jobstreet_wilayah` | potongan URL wilayah Jobstreet, mis. `in-Jakarta-Raya`, `in-Jawa-Barat`, `in-Surabaya` |
+| `jobstreet_wilayah` | daftar potongan URL wilayah Jobstreet, mis. `in-Jakarta-Raya`, `in-Surabaya`. Untuk kota satelit tambahkan `?distance=10`; tanpa itu Jobstreet memakai radius 50 km yang tumpang tindih dengan kota besar |
 
 ### `lokasi`
 - `skala_mode`: nilai **mode kerja** (1–5) dari teks lokasi. Dicek dari atas ke bawah, dan kelompok pertama yang cocok dipakai. Taruh WFH/remote paling atas.

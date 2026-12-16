@@ -39,6 +39,7 @@ def mirip(org, pos):
 
 # Semua daftar kata ada di profil.json (lihat config.py)
 REL, NOTROLE, LUAR = C.REL, C.PERAN_DIBUANG, C.LUAR
+LUNAK, ANALIS = C.PERAN_LUNAK, C.KATA_ANALIS
 
 kand, gug, dup = [], [], []
 for r in df.to_dict('records'):
@@ -50,7 +51,7 @@ for r in df.to_dict('records'):
     t, o, l, x = r['judul'], r['perusahaan'], r['lokasi'], r['extra']
     why = ''
     if not REL.search(t): why = f'judul bukan bidang {C.BIDANG}'
-    elif NOTROLE.search(t): why = 'peran dibuang (lihat peran_dibuang di profil.json)'
+    elif NOTROLE.search(t) or (LUNAK.search(t) and not ANALIS.search(t)): why = 'peran dibuang (lihat peran_dibuang di profil.json)'
     else:
         nilai = next((n for n, p in C.SARINGAN_NILAI if p.search(o) or p.search(t)), '')
         if nilai: why = nilai

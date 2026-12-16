@@ -56,9 +56,14 @@ _C = P['pencarian']
 BIDANG = _C.get('bidang', '')
 KATA_KUNCI = _C['kata_kunci']
 LOKASI_PORTAL = _C.get('lokasi_portal') or ['Jakarta']
-JOBSTREET_WILAYAH = _C.get('jobstreet_wilayah', 'in-Jakarta-Raya')
+JOBSTREET_WILAYAH = _C.get('jobstreet_wilayah') or ['in-Jakarta-Raya']
+if isinstance(JOBSTREET_WILAYAH, str):
+    JOBSTREET_WILAYAH = [JOBSTREET_WILAYAH]
 REL = pola(_C.get('kata_relevan'))
 PERAN_DIBUANG = pola(_C.get('peran_dibuang'))
+# Kata lunak: judul dibuang hanya kalau tidak memuat kata_analis (mis. "Sales Data Analyst" tetap lolos).
+PERAN_LUNAK = pola(_C.get('peran_lunak'))
+KATA_ANALIS = pola(_C.get('kata_analis'))
 
 # ---------------- Lokasi ----------------
 _L = P['lokasi']

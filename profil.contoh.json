@@ -11,12 +11,15 @@
                    "monitoring evaluation", "market research", "insight analyst", "data scientist"],
     "kata_relevan": ["data", "analy*", "analis*", "statist*", "research*", "riset", "insight*", "intelligence", "planning",
                      "strateg*", "monitoring", "evaluat*", "m&e", "meal", "scien*", "survey*", "survei", "econom*", "ekonom*", "reporting"],
-    "peran_dibuang": ["engineer", "developer", "programmer", "admin", "administrasi", "data entry", "sales", "account executive",
-                      "intern", "magang", "trainee", "fresh grad", "kasir", "driver", "teknisi", "akuntan", "recruit", "legal",
-                      "design", "desain", "devops", "tester", "helpdesk", "it support", "operator", "manager", "manajer",
+    "peran_dibuang": ["engineer", "developer", "programmer", "admin", "administrasi", "data entry", "account executive",
+                      "intern", "magang", "fresh grad", "kasir", "driver", "teknisi", "akuntan", "recruit", "legal",
+                      "designer", "devops", "tester", "helpdesk", "it support", "operator", "manager", "manajer",
                       "head of", "director", "direktur", "chief", "kepala"],
+    "peran_lunak": ["sales", "trainee", "tax", "pajak", "design", "desain"],
+    "kata_analis": ["analy*", "analis*", "scien*", "statist*", "research*", "riset", "insight*"],
     "lokasi_portal": ["Jakarta", "Tangerang Selatan"],
-    "jobstreet_wilayah": "in-Jakarta-Raya"
+    "jobstreet_wilayah": ["in-Jakarta-Raya", "in-Bekasi-Jawa-Barat?distance=10", "in-Depok-Jawa-Barat?distance=10",
+                          "in-Tangerang-Banten?distance=10", "in-Tangerang-Selatan-Banten?distance=10", "in-Bogor-Jawa-Barat?distance=10"]
   },
 
   "lokasi": {
@@ -35,13 +38,13 @@
     "mode_default": 2.5,
     "di_luar_wilayah": ["surabaya", "bandung", "semarang", "yogyakarta", "sleman", "medan", "makassar", "bali", "denpasar",
                         "malang", "batam", "balikpapan", "samarinda", "pekanbaru", "palembang", "kalimantan", "papua",
-                        "sulawesi", "sumatera", "aceh", "lombok", "cirebon", "karawang", "purwakarta", "serang", "cilegon",
+                        "sulawesi", "sumatera", "aceh", "lombok", "cirebon", "tasikmalaya", "sukabumi", "garut", "cianjur", "subang", "magelang", "karawang", "purwakarta", "serang", "cilegon",
                         "solo", "jawa timur", "jawa tengah", "singapore", "kuala lumpur"]
   },
 
   "saringan_nilai": [
     {"nama": "riba (bank/asuransi/pembiayaan/sekuritas)", "aktif": true,
-     "kata": ["bank", "perbankan", "bca", "bni", "bri", "mandiri", "danamon", "cimb", "ocbc", "maybank", "permata", "btn",
+     "kata": ["bank", "perbankan", "bca", "bni", "bri", "bank mandiri", "mandiri sekuritas", "mandiri utama finance", "mandiri tunas finance", "danamon", "cimb", "ocbc", "maybank", "permata", "btn",
               "asuransi", "insurance", "takaful", "prudential", "allianz", "manulife", "multifinance", "leasing", "kredit",
               "credit", "pinjam", "lending", "paylater", "sekuritas", "securities", "asset management", "gadai", "pegadaian"]},
     {"nama": "rokok", "aktif": false, "kata": ["tobacco", "rokok", "sampoerna", "gudang garam", "djarum"]},
