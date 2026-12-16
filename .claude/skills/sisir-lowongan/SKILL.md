@@ -26,7 +26,8 @@ Sebelum menjalankan apa pun dari "Alur satu sisiran", pastikan profil siap: `"pr
    3. **Latar belakang:** pendidikan, lama pengalaman, keahlian/alat, sertifikat, portofolio terkuat, yang belum dimiliki, bahasa.
    4. **Saringan nilai:** industri yang tidak mau dimasuki sama sekali (riba, rokok, judi, dll.). Jangan berasumsi; tanyakan.
    5. **Gaji minimal** untuk Bursa (boleh dikosongkan), target mulai, lama kontrak, preferensi pemberi kerja.
-   6. **Sumber khusus:** akun Instagram info loker, portal karier perusahaan, atau situs komunitas di bidangnya.
+   6. **Pemberi kerja incaran:** instansi, lembaga, atau perusahaan yang ingin dipantau langsung (mis. kementerian dan unit kerjanya, dinas-dinas pemda, perusahaan tertentu). Jelaskan bahwa rekrutmen instansi pemerintah dan unit kerja sering hanya buka 3–7 hari dan diumumkan di akun unit kerjanya, bukan di akun induk.
+   7. **Sumber khusus lain:** akun Instagram info loker, portal karier, atau situs komunitas di bidangnya.
    Kalau pengguna punya CV (PDF/DOCX), tawarkan untuk membacanya supaya pertanyaan bagian 3 lebih sedikit.
 
    **Bentuk pertanyaan.** Untuk pertanyaan yang jawabannya pasti, pakai kartu pilihan (alat `AskUserQuestion`; maksimal 4 pertanyaan per kartu, 2–4 opsi per pertanyaan, `multiSelect: true` kalau jawabannya boleh lebih dari satu). Pengguna selalu bisa memilih "Other" untuk menulis jawaban sendiri, jadi jangan tambahkan opsi "Lainnya". Contoh:
@@ -39,13 +40,14 @@ Sebelum menjalankan apa pun dari "Alur satu sisiran", pastikan profil siap: `"pr
    - Pemberi kerja yang disukai: Pemerintah & lembaga internasional / Korporat besar / Startup / Tidak masalah (`multiSelect`)
    - Konfirmasi ringkasan profil (langkah 4): Sudah benar / Ada yang perlu diubah
 
-   Pertanyaan yang jawabannya bebas (bidang dan posisi, kota tinggal, latar belakang, sumber khusus) ditanyakan lewat teks biasa. Kalau alat `AskUserQuestion` tidak tersedia, tanyakan lewat teks dengan opsi bernomor.
+   Pertanyaan yang jawabannya bebas (bidang dan posisi, kota tinggal, latar belakang, pemberi kerja incaran, sumber khusus) ditanyakan lewat teks biasa. Kalau alat `AskUserQuestion` tidak tersedia, tanyakan lewat teks dengan opsi bernomor.
 3. Tulis `profil.json` (struktur `profil.contoh.json`; daftar `kata` dicocokkan per kata utuh, `*` = awalan) dan `PROFIL-CV.md` (struktur `PROFIL-CV.contoh.md`, tanpa baris `STATUS: CONTOH`).
    - **Ganti semua daftar contoh** (`kata_kunci`, `kata_relevan`, `peran_dibuang`, `skala_mode`, `di_luar_wilayah`, `saringan_nilai`) sesuai jawaban pengguna. Jangan mewarisi daftar bidang data, kota Jabodetabek, atau saringan riba dari contoh kalau pengguna tidak memintanya.
    - `kata_relevan` harus menangkap judul-judul di bidang pengguna. Cek dengan 10–15 contoh judul lowongan nyata di bidang itu.
    - `skala_mode`: WFH/remote di atas, lokasi dekat rumah dapat nilai tinggi, lokasi jauh dapat nilai rendah. `di_luar_wilayah` berisi kota yang tidak mau didatangi.
    - `pencarian.lokasi_portal` dan `jobstreet_wilayah` mengikuti kota pengguna.
    - Sesuaikan `sumber.md`: hapus portal riset/NGO dan akun yang tidak relevan dengan bidangnya, lalu tambahkan sumber yang ia sebut.
+   - **Pemberi kerja incaran** ditulis ke bagian "Akun pemberi kerja langsung" di `sumber.md`. Untuk tiap instansi yang disebut, cari akun unit kerjanya: buka akun induk (mis. akun kementerian atau pemda) di Claude in Chrome, kumpulkan akun yang di-tag (`@...`) di postingannya, lalu tunjukkan daftarnya ke pengguna untuk dikonfirmasi. Kalau Chrome tidak tersambung, catat nama instansinya saja dan lengkapi akunnya di sisir berikutnya. Kalau pengguna tidak punya incaran, biarkan bagian itu kosong.
 4. Tunjukkan **ringkasan profil** (bidang, kata kunci, wilayah, skala mode, saringan nilai, gaji minimal) dan minta pengguna mengonfirmasi atau mengoreksi.
 5. Setelah pengguna setuju, baru set `"profil_selesai": true`. Uji: `python -c "import sys; sys.path.insert(0,'skrip'); import config"` harus jalan tanpa galat.
 6. Tawarkan sisir pertama. Sisir pertama mencari lowongan 14 hari terakhir dan bisa memakan 30–90 menit.
@@ -101,6 +103,7 @@ Urutan apply:
 1. **Sisir API:** `python skrip/sisir_api.py <tanggal terakhir disisir dari sumber.md, YYYY-MM-DD>`. Untuk sisir pertama, pakai tanggal 14 hari lalu.
 2. **Masukan manual:** baca semua file di `masukan/` (poster, PDF, teks berisi tautan), simpan ke `sisir/YYYYMMDD/mentah_masukan.json`, lalu pindahkan filenya ke `masukan/sudah/`.
 3. **Sisir browser:** Jobstreet, Glints, portal riset/NGO, lalu media sosial (lihat `skrip/browser/catatan_browser.md`). Simpan sebagai `sisir/YYYYMMDD/mentah_<sumber>.json`.
+   - **Akun pemberi kerja langsung** di `sumber.md` (kalau ada) disisir setiap kali, dengan cara membaca caption di `skrip/browser/catatan_browser.md`.
    - Sebelum menilai temuan media sosial, cek dulu di tabel. Kalau iklan lama diposting ulang, perbarui `status_lowongan` baris yang ada, jangan buat baris baru.
 4. **Gabung + saringan awal:** `python skrip/gabung.py sisir/YYYYMMDD`. Putuskan baris "KEMUNGKINAN duplikat". Periksa sekilas `gugur_awal.csv`: kata yang terlalu luas di profil bisa membuang lowongan yang bagus. Laporkan kalau ada.
 5. **Ambil JD:** `python skrip/ambil_jd.py sisir/YYYYMMDD/kandidat.csv` → `jd.json`. JD yang tidak terambil utuh: buka di browser. Kalau tetap tidak bisa, catat di laporan dan jangan dinilai.

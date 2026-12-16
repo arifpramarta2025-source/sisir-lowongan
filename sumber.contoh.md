@@ -34,8 +34,8 @@ Kata kunci untuk portal ada di `profil.json` (`pencarian.kata_kunci`), bukan di 
 
 Terakhir disisir media sosial: -
 
-## Akun pemberi kerja langsung (opsional)
-Untuk instansi pemerintah atau lembaga yang rekrutmennya diumumkan di akun unit kerja (direktorat, dinas, biro) dan sering hanya buka 3–7 hari. Kumpulkan akun unitnya dari tag di postingan akun induk. Cara membacanya ada di `skrip/browser/catatan_browser.md`.
+## Akun pemberi kerja langsung
+Diisi dari jawaban "pemberi kerja incaran" saat membuat profil; kosongkan kalau tidak ada. Berguna untuk instansi pemerintah atau lembaga yang rekrutmennya diumumkan di akun unit kerja (direktorat, dinas, biro) dan sering hanya buka 3–7 hari. Akun unit dikumpulkan dari tag di postingan akun induk. Cara membacanya ada di `skrip/browser/catatan_browser.md`.
 
 **Instagram (akun unit kerja):** @contoh_direktorat · @contoh_dinas
 
