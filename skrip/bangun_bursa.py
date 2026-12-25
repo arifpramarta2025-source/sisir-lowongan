@@ -11,6 +11,7 @@ Aturan masuk Bursa (semua harus terpenuhi):
   5. punya teks di data/bursa_teks.json (kalau belum, dicatat di bursa/perlu_teks.csv)
 Urutan apply: "pilihan": true di bursa_teks.json (dipilih pengguna) -> tenggat <= 7 hari (non-opsional) urut skor
 -> opsional tenggat <= 7 hari -> sisanya skor tertinggi.
+"formalitas": true di bursa_teks.json = lowongan itu tidak ikut didahulukan karena tenggatnya dekat (skor tetap).
 config.KUOTA_MINGGUAN teratas ditandai minggu=True ("Minggu ini"); sisanya tampil di bagian "Cadangan" yang dilipat.
 """
 import sys, os, json, re, datetime as dt
@@ -65,6 +66,8 @@ for r in A.itertuples():
               alasan=t['alasan'], gap=t['gap'], aksi=t['aksi'], kunci=r.kunci)
     if t.get('opsional'):
         it['opsional'] = True
+    if t.get('formalitas'):                  # dianggap formalitas oleh pengguna: tidak didahulukan karena tenggat
+        it['formalitas'] = True
     if t.get('pilihan'):                     # ditandai pengguna sendiri: selalu masuk "minggu ini", paling atas
         it['pilihan'] = True
     items.append(it)
@@ -103,6 +106,8 @@ def metode():
 def urut(it):
     if it.get('pilihan'):
         return (-1, 0, -it['total'])
+    if it.get('formalitas'):
+        return (2, 0, -it['total'])
     sisa = (dt.date.fromisoformat(it['iso']) - HARI).days if it['iso'] else None
     if sisa is not None and not it.get('opsional') and sisa <= C.TENGGAT_DEKAT_HARI:
         return (0, -it['total'], sisa)          # tenggat dekat: didahulukan, di dalamnya urut skor

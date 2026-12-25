@@ -96,13 +96,16 @@ Urutan apply:
 
 `kuota_mingguan` teratas jadi "Lowongan minggu ini", sisanya "Cadangan".
 
+**Tanda formalitas (opsional):** kalau pengguna menganggap jenis rekrutmen tertentu biasanya hanya formalitas (mis. jendela pendaftarannya sangat pendek), pasang `"formalitas": true` di teks kartunya. Lowongan itu tetap dinilai dan tampil seperti biasa, tetapi tidak didahulukan hanya karena tenggatnya dekat. Jangan menurunkan skornya, dan pasang hanya atas arahan pengguna.
+
 **Tanda pilihan:** kalau ada lowongan dengan skor ≥ ambang Bursa yang jatuh ke Cadangan padahal sangat sesuai preferensi kuat pengguna (mis. WFH bagi yang sangat suka WFH), **tawarkan** di laporan untuk ditandai pilihan. Pasang tanda hanya setelah pengguna setuju. Jangan menaikkan skornya. Awali `alasan` dengan "Dipilih: <alasan singkat>. ".
 
 ## Alur satu sisiran
 0. **Cek profil siap** (lihat "Langkah 0" di atas). Kalau belum siap, berhenti dan mulai "Buat profil".
 1. **Sisir API:** `python skrip/sisir_api.py <tanggal terakhir disisir dari sumber.md, YYYY-MM-DD>`. Untuk sisir pertama, pakai tanggal 14 hari lalu.
 2. **Masukan manual:** baca semua file di `masukan/` (poster, PDF, teks berisi tautan), simpan ke `sisir/YYYYMMDD/mentah_masukan.json`, lalu pindahkan filenya ke `masukan/sudah/`.
-3. **Sisir browser:** Jobstreet, Glints, portal riset/NGO, lalu media sosial (lihat `skrip/browser/catatan_browser.md`). Simpan sebagai `sisir/YYYYMMDD/mentah_<sumber>.json`.
+3. **Glints:** `python skrip/sisir_glints.py <tanggal yang sama>` (tanpa browser) → `mentah_glints.json`.
+   **Sisir browser:** Jobstreet, portal riset/NGO, lalu media sosial (lihat `skrip/browser/catatan_browser.md`). Simpan sebagai `sisir/YYYYMMDD/mentah_<sumber>.json`.
    - **Akun pemberi kerja langsung** di `sumber.md` (kalau ada) disisir setiap kali, dengan cara membaca caption di `skrip/browser/catatan_browser.md`.
    - Sebelum menilai temuan media sosial, cek dulu di tabel. Kalau iklan lama diposting ulang, perbarui `status_lowongan` baris yang ada, jangan buat baris baru.
 4. **Gabung + saringan awal:** `python skrip/gabung.py sisir/YYYYMMDD`. Putuskan baris "KEMUNGKINAN duplikat". Periksa sekilas `gugur_awal.csv`: kata yang terlalu luas di profil bisa membuang lowongan yang bagus. Laporkan kalau ada.

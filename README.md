@@ -64,7 +64,8 @@ Perintah lain yang bisa diketik ke Claude:
 ## Cara kerjanya (ringkas)
 
 1. **Sisir API** (`skrip/sisir_api.py`): Kalibrr, Himalayas, Dealls, Kitalulus, devjobsindo, Indeed, LinkedIn.
-2. **Sisir browser** (oleh Claude): Jobstreet, Glints, portal riset/NGO, lalu Instagram/Threads kalau Chrome tersambung.
+2. **Sisir Glints** (`skrip/sisir_glints.py`): daftar lowongan Glints, tanpa browser.
+   **Sisir browser** (oleh Claude): Jobstreet, portal riset/NGO, lalu Instagram/Threads kalau Chrome tersambung.
 3. **Gabung + saringan awal** (`skrip/gabung.py`): buang duplikat, judul di luar bidang, peran yang tidak dicari, saringan nilai, dan lokasi di luar wilayah.
 4. **Ambil JD** (`skrip/ambil_jd.py`), lalu **Claude menilai** setiap JD yang terbaca utuh.
 5. **Tabel** (`skrip/tambah_tabel.py`), **Bursa** (`skrip/bangun_bursa.py`), dan **Excel** (`skrip/buat_xlsx.py`).

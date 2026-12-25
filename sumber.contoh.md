@@ -11,7 +11,7 @@ Kata kunci untuk portal ada di `profil.json` (`pencarian.kata_kunci`), bukan di 
 | LinkedIn (iklan) | `skrip/sisir_api.py … linkedin` | tidak | - |
 | Indeed | `skrip/sisir_api.py … indeed` | tidak | - |
 | Kalibrr | `skrip/sisir_api.py … kalibrr` | tidak | - |
-| Glints | browser bawaan | tidak | - |
+| Glints | `skrip/sisir_glints.py SEJAK` | tidak | - |
 | Dealls | `skrip/sisir_api.py … dealls` | tidak | - |
 | Kitalulus | `skrip/sisir_api.py … kitalulus` | tidak | - |
 | Himalayas (remote) | `skrip/sisir_api.py … himalayas` | tidak | - |
