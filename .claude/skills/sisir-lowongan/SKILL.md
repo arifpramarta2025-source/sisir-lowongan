@@ -20,7 +20,20 @@ Sebelum menjalankan apa pun dari "Alur satu sisiran", pastikan profil siap: `"pr
 
 ## Buat profil (kalau profil belum siap atau pengguna minta)
 1. Jalankan `python skrip/mulai.py` kalau file belum ada. Kalau ekstensi Claude in Chrome belum tersambung, sebutkan sekali bahwa memasangnya (lalu login sendiri ke LinkedIn, Instagram, Threads) membuat sisir lebih lengkap; ini opsional.
-2. Wawancarai pengguna **sedikit demi sedikit** (2–4 pertanyaan sekali tanya). Mulai dari yang paling menentukan pencarian:
+2. **Minta CV dulu, sebelum pertanyaan lain:** "Punya CV, resume, atau profil terbaru? Boleh **tautan** (LinkedIn, portofolio, situs pribadi, Google Drive/Docs) atau **file** (PDF, DOCX, teks; lampirkan di sini atau taruh di folder `cv/`). Boleh lebih dari satu." Ini dianjurkan, tidak wajib. Kalau pengguna tidak punya atau tidak mau, lanjutkan ke wawancara biasa.
+   - **Kalau berupa tautan:** buka di browser dan baca isinya.
+     - Situs publik (portofolio, GitHub, Google Drive/Docs yang dibagikan): browser bawaan.
+     - LinkedIn: Claude in Chrome dengan sesi pengguna, karena profil lengkap biasanya butuh login. Buka juga halaman rincian pengalaman, pendidikan, dan keahlian kalau daftarnya terpotong.
+     - Kalau tautannya tidak bisa dibuka atau hanya terbaca sebagian, katakan bagian mana yang tidak terbaca, lalu minta PDF (di LinkedIn: menu "Simpan ke PDF") atau teks yang ditempel. Jangan menebak isinya, jangan minta password, dan jangan menyuruh pengguna membuka akses file pribadinya ke publik.
+     - Buka hanya tautan yang diberikan pengguna dan halaman di dalam profil atau portofolio itu. Pastikan itu memang profil pengguna.
+     - Catat tautannya di `PROFIL-CV.md` supaya bisa dibaca lagi saat profil diperbarui.
+   - Kalau isi CV dan tautan berbeda, tanyakan mana yang terbaru.
+   - Baca seluruh isinya, lalu isi draf `PROFIL-CV.md`: pendidikan, pengalaman, keahlian, sertifikat, portofolio terkuat.
+   - Tulis hanya yang tertulis di CV atau profilnya. Jangan menaikkan tingkat keahlian atau menebak lama pengalaman. Kalau tanggalnya tidak jelas atau CV tampak lama, tanyakan.
+   - **Jangan** menyalin nomor HP, email, alamat, NIK, atau tanggal lahir ke `PROFIL-CV.md`; penilaian tidak membutuhkannya.
+   - Usulkan bidang, posisi, level, dan `kata_kunci` berdasarkan CV, lalu minta pengguna mengoreksi. CV menunjukkan pengalaman, bukan keinginan: tetap tanyakan apakah ia mau pindah bidang.
+   - Di wawancara berikutnya, **lewati yang sudah terjawab di CV**. Tanyakan yang jarang ada di CV: lokasi dan WFH, saringan nilai, gaji minimal, batas knockout, yang belum dikuasai, dan pemberi kerja incaran.
+3. Wawancarai pengguna **sedikit demi sedikit** (2–4 pertanyaan sekali tanya). Mulai dari yang paling menentukan pencarian:
    1. **Bidang dan posisi yang dicari** (mis. data analyst, UI/UX, akuntansi, HR, guru), level (junior/mid/senior), dan peran yang **tidak** mau.
    2. **Lokasi:** kota tinggal, kota yang mau didatangi, kesediaan pindah, sikap terhadap WFH/hybrid/onsite (seberapa penting WFH baginya).
    3. **Latar belakang:** pendidikan, lama pengalaman, keahlian/alat, sertifikat, portofolio terkuat, yang belum dimiliki, bahasa.
@@ -28,7 +41,6 @@ Sebelum menjalankan apa pun dari "Alur satu sisiran", pastikan profil siap: `"pr
    5. **Gaji minimal** untuk Bursa (boleh dikosongkan), target mulai, lama kontrak, preferensi pemberi kerja.
    6. **Pemberi kerja incaran:** instansi, lembaga, atau perusahaan yang ingin dipantau langsung (mis. kementerian dan unit kerjanya, dinas-dinas pemda, perusahaan tertentu). Jelaskan bahwa rekrutmen instansi pemerintah dan unit kerja sering hanya buka 3–7 hari dan diumumkan di akun unit kerjanya, bukan di akun induk.
    7. **Sumber khusus lain:** akun Instagram info loker, portal karier, atau situs komunitas di bidangnya.
-   Kalau pengguna punya CV (PDF/DOCX), tawarkan untuk membacanya supaya pertanyaan bagian 3 lebih sedikit.
 
    **Bentuk pertanyaan.** Untuk pertanyaan yang jawabannya pasti, pakai kartu pilihan (alat `AskUserQuestion`; maksimal 4 pertanyaan per kartu, 2–4 opsi per pertanyaan, `multiSelect: true` kalau jawabannya boleh lebih dari satu). Pengguna selalu bisa memilih "Other" untuk menulis jawaban sendiri, jadi jangan tambahkan opsi "Lainnya". Contoh:
    - Level: Junior / Mid / Senior (`multiSelect`)
@@ -38,19 +50,19 @@ Sebelum menjalankan apa pun dari "Alur satu sisiran", pastikan profil siap: `"pr
    - Gaji minimal untuk Bursa: sesuaikan rentangnya dengan level dan kota pengguna, plus "Tanpa batas"
    - Lama kontrak: ≥12 bulan / Berapa saja / Tetap (permanen) saja
    - Pemberi kerja yang disukai: Pemerintah & lembaga internasional / Korporat besar / Startup / Tidak masalah (`multiSelect`)
-   - Konfirmasi ringkasan profil (langkah 4): Sudah benar / Ada yang perlu diubah
+   - Konfirmasi ringkasan profil (langkah 5): Sudah benar / Ada yang perlu diubah
 
    Pertanyaan yang jawabannya bebas (bidang dan posisi, kota tinggal, latar belakang, pemberi kerja incaran, sumber khusus) ditanyakan lewat teks biasa. Kalau alat `AskUserQuestion` tidak tersedia, tanyakan lewat teks dengan opsi bernomor.
-3. Tulis `profil.json` (struktur `profil.contoh.json`; daftar `kata` dicocokkan per kata utuh, `*` = awalan) dan `PROFIL-CV.md` (struktur `PROFIL-CV.contoh.md`, tanpa baris `STATUS: CONTOH`).
+4. Tulis `profil.json` (struktur `profil.contoh.json`; daftar `kata` dicocokkan per kata utuh, `*` = awalan) dan `PROFIL-CV.md` (struktur `PROFIL-CV.contoh.md`, tanpa baris `STATUS: CONTOH`).
    - **Ganti semua daftar contoh** (`kata_kunci`, `kata_relevan`, `peran_dibuang`, `peran_lunak`, `skala_mode`, `di_luar_wilayah`, `saringan_nilai`) sesuai jawaban pengguna. Jangan mewarisi daftar bidang data, kota Jabodetabek, atau saringan riba dari contoh kalau pengguna tidak memintanya.
    - `kata_relevan` harus menangkap judul-judul di bidang pengguna. Cek dengan 10–15 contoh judul lowongan nyata di bidang itu.
    - `skala_mode`: WFH/remote di atas, lokasi dekat rumah dapat nilai tinggi, lokasi jauh dapat nilai rendah. `di_luar_wilayah` berisi kota yang tidak mau didatangi.
    - `pencarian.lokasi_portal` dan `jobstreet_wilayah` mengikuti kota pengguna; masukkan juga kota satelit tempat pengguna mau bekerja (dengan `?distance=10`).
    - Sesuaikan `sumber.md`: hapus portal riset/NGO dan akun yang tidak relevan dengan bidangnya, lalu tambahkan sumber yang ia sebut.
    - **Pemberi kerja incaran** ditulis ke bagian "Akun pemberi kerja langsung" di `sumber.md`. Untuk tiap instansi yang disebut, cari akun unit kerjanya: buka akun induk (mis. akun kementerian atau pemda) di Claude in Chrome, kumpulkan akun yang di-tag (`@...`) di postingannya, lalu tunjukkan daftarnya ke pengguna untuk dikonfirmasi. Kalau Chrome tidak tersambung, catat nama instansinya saja dan lengkapi akunnya di sisir berikutnya. Kalau pengguna tidak punya incaran, biarkan bagian itu kosong.
-4. Tunjukkan **ringkasan profil** (bidang, kata kunci, wilayah, skala mode, saringan nilai, gaji minimal) dan minta pengguna mengonfirmasi atau mengoreksi.
-5. Setelah pengguna setuju, baru set `"profil_selesai": true`. Uji: `python -c "import sys; sys.path.insert(0,'skrip'); import config"` harus jalan tanpa galat.
-6. Tawarkan sisir pertama. Sisir pertama mencari lowongan 14 hari terakhir dan bisa memakan 30–90 menit.
+5. Tunjukkan **ringkasan profil** (latar belakang dari CV, bidang, kata kunci, wilayah, skala mode, saringan nilai, gaji minimal) dan minta pengguna mengonfirmasi atau mengoreksi.
+6. Setelah pengguna setuju, baru set `"profil_selesai": true`. Uji: `python -c "import sys; sys.path.insert(0,'skrip'); import config"` harus jalan tanpa galat.
+7. Tawarkan sisir pertama. Sisir pertama mencari lowongan 14 hari terakhir dan bisa memakan 30–90 menit.
 
 ## Aturan tabel kualifikasi (`data/tabel_kualifikasi.csv`)
 - Memuat **semua** lowongan yang JD-nya terbaca utuh: buka, tutup, gugur, sudah dilamar. **Tidak ada filter gaji**; gaji hanya dicatat.
@@ -99,6 +111,13 @@ Urutan apply:
 **Tanda formalitas (opsional):** kalau pengguna menganggap jenis rekrutmen tertentu biasanya hanya formalitas (mis. jendela pendaftarannya sangat pendek), pasang `"formalitas": true` di teks kartunya. Lowongan itu tetap dinilai dan tampil seperti biasa, tetapi tidak didahulukan hanya karena tenggatnya dekat. Jangan menurunkan skornya, dan pasang hanya atas arahan pengguna.
 
 **Tanda pilihan:** kalau ada lowongan dengan skor ≥ ambang Bursa yang jatuh ke Cadangan padahal sangat sesuai preferensi kuat pengguna (mis. WFH bagi yang sangat suka WFH), **tawarkan** di laporan untuk ditandai pilihan. Pasang tanda hanya setelah pengguna setuju. Jangan menaikkan skornya. Awali `alasan` dengan "Dipilih: <alasan singkat>. ".
+
+## Perbarui profil dari CV baru
+Kalau pengguna mengirim CV atau tautan baru, atau bilang "perbarui profil dari CV":
+1. Baca CV baru, atau buka lagi tautan yang tercatat di `PROFIL-CV.md`, lalu bandingkan dengan `PROFIL-CV.md`.
+2. Tunjukkan bedanya: yang bertambah, berubah, dan tidak ada lagi. Preferensi (gaji, lokasi, saringan nilai) tidak berubah hanya karena CV berubah.
+3. Setelah pengguna setuju, perbarui `PROFIL-CV.md`, dan `profil.json` kalau bidang atau kata kuncinya ikut berubah.
+4. Lowongan yang sudah dinilai tidak dinilai ulang otomatis. Tawarkan menilai ulang yang masih buka.
 
 ## Alur satu sisiran
 0. **Cek profil siap** (lihat "Langkah 0" di atas). Kalau belum siap, berhenti dan mulai "Buat profil".

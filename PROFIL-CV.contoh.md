@@ -4,6 +4,9 @@ STATUS: CONTOH — isi file ini dengan profilmu sendiri, lalu hapus baris ini. S
 
 Claude membaca file ini untuk menilai **fit**, **lolos**, **pemberi kerja**, dan **timing** setiap lowongan. Tulis jujur dan konkret.
 
+## Tautan profil (opsional)
+- LinkedIn/portofolio: (tautan yang kamu berikan; dibuka lagi saat profil diperbarui)
+
 ## Pendidikan dan sertifikat
 - S1 Statistika, Universitas Contoh (2018).
 - Sertifikat: Google Data Analytics (2023).

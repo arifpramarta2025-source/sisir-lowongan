@@ -2,7 +2,7 @@
 
 Pemakaian:  python skrip/mulai.py
 Membuat: profil.json (dari profil.contoh.json), sumber.md (dari sumber.contoh.md), PROFIL-CV.md (dari contoh),
-         data/ (tabel kosong, teks Bursa, meta, terkirim), sisir/, masukan/sudah/.
+         data/ (tabel kosong, teks Bursa, meta, terkirim), cv/, sisir/, masukan/sudah/.
 Lalu isi profil.json dan PROFIL-CV.md (atau minta Claude: "buat profil").
 """
 import os, json, shutil, sys, csv
@@ -25,7 +25,7 @@ def tulis_json(rel, isi):
         json.dump(isi, open(J(rel), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); dibuat.append(rel)
 
 
-for d in ['data', 'sisir', 'masukan/sudah']:
+for d in ['cv', 'data', 'sisir', 'masukan/sudah']:
     os.makedirs(J(d), exist_ok=True)
 salin('profil.contoh.json', 'profil.json')
 salin('sumber.contoh.md', 'sumber.md')

@@ -39,12 +39,14 @@ Perkiraan waktu: persiapan ±15 menit, satu kali sisir 30–90 menit (sebagian b
    pip install -r requirements.txt
    python skrip/mulai.py
    ```
-   `mulai.py` membuat `profil.json`, `PROFIL-CV.md`, `sumber.md`, dan folder `data/`. File-file ini **tidak ikut ter-upload** ke GitHub (lihat `.gitignore`).
+   `mulai.py` membuat `profil.json`, `PROFIL-CV.md`, `sumber.md`, serta folder `cv/` dan `data/`. File-file ini **tidak ikut ter-upload** ke GitHub (lihat `.gitignore`).
 2. **(Opsional, dianjurkan)** Pasang ekstensi Claude in Chrome, sambungkan ke akun Claude yang sama, lalu login ke LinkedIn, Instagram, dan Threads di Chrome. Claude juga akan mengingatkan ini di awal.
 3. **Buka folder ini di Claude Code**, lalu ketik:
    > buat profil
 
-   Claude akan mewawancaraimu, mulai dari bidang dan posisi yang dicari, lalu kota dan WFH, latar belakang, saringan nilai, dan gaji minimal. Pertanyaan yang jawabannya pasti (level, mode kerja, industri yang dihindari, gaji, kontrak) muncul sebagai kartu pilihan yang tinggal diklik, selalu dengan isian "Other" untuk jawaban sendiri. Sisanya cukup diketik. Hasilnya ditulis ke `profil.json` dan `PROFIL-CV.md`, lalu ringkasannya ditunjukkan untuk kamu konfirmasi. Kamu juga bisa mengisinya sendiri; penjelasan tiap isian ada di [PROFIL.md](PROFIL.md).
+   Claude lebih dulu meminta **CV, resume, atau profil terbarumu**. Bentuknya boleh tautan (LinkedIn, portofolio, Google Drive/Docs) atau file (PDF, DOCX, teks) yang dilampirkan di chat atau ditaruh di folder `cv/`. Tautan LinkedIn dibaca lewat Claude in Chrome dengan sesi login-mu; tanpa ekstensi itu, kirim PDF-nya saja. Ini tidak wajib, tapi pencarian dan penilaiannya jadi lebih sesuai dengan latar belakangmu dan pertanyaannya lebih sedikit. File di `cv/` tidak ikut ter-upload ke GitHub, tetapi isinya dibaca oleh Claude. Kalau mau, hapus dulu nomor HP dan alamatmu dari CV.
+
+   Setelah itu Claude akan mewawancaraimu, mulai dari bidang dan posisi yang dicari, lalu kota dan WFH, latar belakang, saringan nilai, dan gaji minimal. Pertanyaan yang jawabannya pasti (level, mode kerja, industri yang dihindari, gaji, kontrak) muncul sebagai kartu pilihan yang tinggal diklik, selalu dengan isian "Other" untuk jawaban sendiri. Sisanya cukup diketik. Hasilnya ditulis ke `profil.json` dan `PROFIL-CV.md`, lalu ringkasannya ditunjukkan untuk kamu konfirmasi. Kamu juga bisa mengisinya sendiri; penjelasan tiap isian ada di [PROFIL.md](PROFIL.md).
 
    **Sisir tidak akan jalan sebelum profil selesai.** Isi bawaan `profil.json` hanya contoh (bidang data di Jabodetabek), dan skrip menolak berjalan selama profil masih berstatus contoh. Kalau kamu langsung mengetik "sisir lowongan", Claude akan mengajakmu mengisi profil dulu.
 4. **Sisir pertama**, ketik:
@@ -57,6 +59,7 @@ Perintah lain yang bisa diketik ke Claude:
 - "sudah saya lamar: <nama lowongan>" untuk mencatat lamaran terkirim
 - "kenapa skor <lowongan> sekian?"
 - "tandai <lowongan> sebagai pilihan" agar lowongan itu selalu paling atas di Bursa
+- "perbarui profil dari CV" setelah CV atau profil online-mu berubah
 - "cek lowongan yang sudah tutup"
 
 ---
@@ -83,6 +86,7 @@ Rincian alur untuk Claude ada di `.claude/skills/sisir-lowongan/SKILL.md`.
 |---|---|---|
 | `profil.contoh.json`, `PROFIL-CV.contoh.md`, `sumber.contoh.md` | contoh profil dan sumber | ya |
 | `profil.json`, `PROFIL-CV.md`, `sumber.md` | profil dan sumber milikmu | **tidak** |
+| `cv/` | CV atau resume terbarumu | **tidak** |
 | `data/` | tabel kualifikasi, teks Bursa, lamaran terkirim | **tidak** |
 | `sisir/` | hasil mentah per sisiran | **tidak** |
 | `masukan/` | poster atau tautan lowongan yang kamu temukan sendiri; diproses di sisiran berikutnya | **tidak** |

@@ -7,7 +7,7 @@ Profil terdiri dari dua file. Keduanya dibuat oleh `python skrip/mulai.py` dan t
 | `profil.json` | skrip Python | angka dan daftar kata: kata kunci, wilayah, saringan, gaji, ambang skor |
 | `PROFIL-CV.md` | Claude | ringkasan CV dan preferensi yang perlu penilaian (dipakai untuk nilai fit, lolos, pemberi kerja, dan timing) |
 
-Cara termudah: buka folder ini di Claude Code dan ketik **"buat profil"**. Claude akan bertanya, lalu mengisi kedua file.
+Cara termudah: buka folder ini di Claude Code dan ketik **"buat profil"**. Claude akan meminta CV atau tautan profil terbarumu (tidak wajib), menanyakan sisanya, lalu mengisi kedua file. Kalau CV-mu berubah, taruh yang baru di folder `cv/` atau kirim tautannya, lalu ketik **"perbarui profil dari CV"**.
 
 ---
 
