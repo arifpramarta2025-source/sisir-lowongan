@@ -1,13 +1,44 @@
 # Sisir Lowongan
 
-Asisten cari kerja yang berjalan di **Claude Code**. Ia menyisir lowongan dari banyak portal di Indonesia, membaca JD-nya, menilai kecocokannya dengan profilmu, lalu menyusun dua hal:
+**Cari kerja tanpa membuka portal loker satu per satu.** Claude menyisir 9 portal loker dan media sosial, membaca isi iklannya, menilai kecocokannya dengan CV-mu, lalu menyusun daftar yang paling layak kamu lamar minggu ini.
 
-- **Tabel kualifikasi** (`data/tabel_kualifikasi.csv` + `.xlsx`): catatan riset pasar kerja, berisi semua lowongan yang JD-nya sudah dibaca, termasuk yang gugur dan yang sudah tutup.
-- **Bursa** (`bursa/index.html`): daftar kerja untuk melamar. Isinya 10 lowongan terbaik minggu ini, sisanya cadangan.
+![Contoh halaman Bursa: dua kartu lowongan dengan skor, tenggat, alasan cocok, kekurangan, dan saran lamaran](docs/contoh-bursa.png)
 
-Semua preferensi pribadi (bidang, lokasi, WFH, saringan nilai seperti riba, gaji minimal, dan lain-lain) ada di **`profil.json`** dan **`PROFIL-CV.md`** milikmu sendiri. Kode tidak perlu diubah.
+*Contoh tampilan dengan data fiktif.*
 
-> Alat ini **hanya membaca dan menyaring**. Ia tidak melamar, tidak mengirim pesan atau email, dan tidak menyukai atau mengikuti akun apa pun.
+## Apa yang kamu dapat
+
+- **Maksimal 10 lowongan pilihan per minggu**, sudah diurutkan mana yang perlu dilamar duluan.
+- **Skor 0–100 yang ada alasannya:** kenapa cocok, syarat apa yang belum kamu penuhi, dan apa yang perlu ditonjolkan di CV.
+- **Saringan sesuai prinsipmu:** gaji minimal, WFH, kota, dan industri yang kamu hindari, misalnya riba, rokok, atau judi.
+- **Catatan pasar kerja di Excel:** semua lowongan yang iklannya sudah dibaca, termasuk yang tidak cocok, lengkap dengan syarat dan gajinya kalau disebut.
+- **Pelacak lamaran:** mana yang sudah dikirim dan mana yang sedang berproses.
+
+## Sumber yang disisir
+
+| Jenis | Sumber |
+|---|---|
+| Portal loker | Jobstreet, LinkedIn, Indeed, Glints, Kalibrr, Dealls, Kitalulus, Himalayas, devjobsindo |
+| Riset dan NGO | SMERU, Prospera, J-PAL, Impactpool |
+| Media sosial (opsional) | Instagram, Threads, dan postingan LinkedIn, dengan akunmu sendiri |
+| Tambahanmu | Akun instansi, portal karier perusahaan, poster, atau tautan yang kamu temukan |
+
+**Bukan orang data? Tetap bisa.** Contoh bawaannya bidang data di Jabodetabek, tapi bidang, kota, dan sumbernya diatur lewat wawancara singkat di awal. Kamu tidak perlu mengubah kode.
+
+> **Kamu yang memutuskan dan melamar.** Alat ini hanya membaca dan menyaring. Ia tidak mengirim lamaran, pesan, atau email, dan tidak menyukai atau mengikuti akun apa pun. CV dan profilmu tidak ikut ter-upload ke GitHub.
+
+## Mulai cepat
+
+Butuh Claude Code dengan akun Claude berbayar dan Python 3.10+.
+
+```
+git clone https://github.com/arifpramarta2025-source/sisir-lowongan.git
+cd sisir-lowongan
+pip install -r requirements.txt
+python skrip/mulai.py
+```
+
+Buka foldernya di Claude Code, ketik **buat profil**, lalu **sisir lowongan**. Panduan lengkapnya ada di bawah.
 
 ---
 
@@ -34,7 +65,7 @@ Perkiraan waktu: persiapan ±15 menit, satu kali sisir 30–90 menit (sebagian b
 
 1. **Clone** repo ini, lalu masuk ke foldernya:
    ```
-   git clone <url-repo-ini>
+   git clone https://github.com/arifpramarta2025-source/sisir-lowongan.git
    cd sisir-lowongan
    pip install -r requirements.txt
    python skrip/mulai.py
@@ -66,6 +97,8 @@ Perintah lain yang bisa diketik ke Claude:
 
 ## Cara kerjanya (ringkas)
 
+Hasilnya ada dua: **tabel kualifikasi** (`data/tabel_kualifikasi.csv` dan `.xlsx`) berisi semua lowongan yang iklannya sudah dibaca, dan **Bursa** (`bursa/index.html`) berisi yang layak dilamar.
+
 1. **Sisir API** (`skrip/sisir_api.py`): Kalibrr, Himalayas, Dealls, Kitalulus, devjobsindo, Indeed, LinkedIn.
 2. **Sisir Glints** (`skrip/sisir_glints.py`): daftar lowongan Glints, tanpa browser.
    **Sisir browser** (oleh Claude): Jobstreet, portal riset/NGO, lalu Instagram/Threads kalau Chrome tersambung.
@@ -91,6 +124,7 @@ Rincian alur untuk Claude ada di `.claude/skills/sisir-lowongan/SKILL.md`.
 | `sisir/` | hasil mentah per sisiran | **tidak** |
 | `masukan/` | poster atau tautan lowongan yang kamu temukan sendiri; diproses di sisiran berikutnya | **tidak** |
 | `skrip/` | skrip Python | ya |
+| `docs/` | gambar untuk README | ya |
 | `tests/` | tes otomatis tanpa internet: `python -m unittest discover tests` | ya |
 | `bursa/template.html` | tampilan Bursa | ya |
 | `bursa/index.html` | Bursa hasil generate | **tidak** |
