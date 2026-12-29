@@ -121,13 +121,13 @@ Kalau pengguna mengirim CV atau tautan baru, atau bilang "perbarui profil dari C
 
 ## Alur satu sisiran
 0. **Cek profil siap** (lihat "Langkah 0" di atas). Kalau belum siap, berhenti dan mulai "Buat profil".
-1. **Sisir API:** `python skrip/sisir_api.py <tanggal terakhir disisir dari sumber.md, YYYY-MM-DD>`. Untuk sisir pertama, pakai tanggal 14 hari lalu.
+1. **Sisir API:** `python skrip/sisir_api.py <tanggal terakhir disisir dari sumber.md, YYYY-MM-DD>`. Untuk sisir pertama, pakai tanggal 14 hari lalu. Kalau di akhir muncul "TIDAK LENGKAP", ulangi sumber itu sekali (`python skrip/sisir_api.py <tanggal> <sumber>`); kalau tetap gagal, sebutkan di laporan. Jangan melaporkannya sebagai "0 lowongan".
 2. **Masukan manual:** baca semua file di `masukan/` (poster, PDF, teks berisi tautan), simpan ke `sisir/YYYYMMDD/mentah_masukan.json`, lalu pindahkan filenya ke `masukan/sudah/`.
 3. **Glints:** `python skrip/sisir_glints.py <tanggal yang sama>` (tanpa browser) → `mentah_glints.json`.
    **Sisir browser:** Jobstreet, portal riset/NGO, lalu media sosial (lihat `skrip/browser/catatan_browser.md`). Simpan sebagai `sisir/YYYYMMDD/mentah_<sumber>.json`.
    - **Akun pemberi kerja langsung** di `sumber.md` (kalau ada) disisir setiap kali, dengan cara membaca caption di `skrip/browser/catatan_browser.md`.
    - Sebelum menilai temuan media sosial, cek dulu di tabel. Kalau iklan lama diposting ulang, perbarui `status_lowongan` baris yang ada, jangan buat baris baru.
-4. **Gabung + saringan awal:** `python skrip/gabung.py sisir/YYYYMMDD`. Putuskan baris "KEMUNGKINAN duplikat". Periksa sekilas `gugur_awal.csv`: kata yang terlalu luas di profil bisa membuang lowongan yang bagus. Laporkan kalau ada.
+4. **Gabung + saringan awal:** `python skrip/gabung.py sisir/YYYYMMDD`. Putuskan baris "KEMUNGKINAN duplikat". Periksa sekilas `gugur_awal.csv`: kata yang terlalu luas di profil bisa membuang lowongan yang bagus. Laporkan kalau ada. Kandidat tanpa tautan: cari tautan atau emailnya dulu; kalau tidak ada, hasil penilaiannya otomatis masuk `data/tanpa_tautan.csv`.
 5. **Ambil JD:** `python skrip/ambil_jd.py sisir/YYYYMMDD/kandidat.csv` → `jd.json`. JD yang tidak terambil utuh: buka di browser. Kalau tetap tidak bisa, catat di laporan dan jangan dinilai.
 6. **Nilai** setiap JD utuh → `sisir/YYYYMMDD/penilaian.json` (format di kepala `skrip/tambah_tabel.py`), termasuk teks kartu Bursa untuk skor ≥ `ambang_masuk`.
 7. `python skrip/tambah_tabel.py sisir/YYYYMMDD/penilaian.json`.

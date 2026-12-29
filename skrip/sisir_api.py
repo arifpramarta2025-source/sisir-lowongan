@@ -7,16 +7,47 @@ Pemakaian:
 
 Keluaran: sisir/YYYYMMDD/mentah_<sumber>.json, baris seragam:
   sumber, judul, perusahaan, lokasi, tanggal, link, gaji, deskripsi, extra
+Permintaan yang gagal dicatat dan dirangkum di akhir, supaya sumber yang error tidak terbaca sebagai "0 iklan".
 Jobstreet dan portal Astra butuh browser (lihat skrip/browser/ dan README).
 """
 import sys, os, json, re, time, datetime as dt, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config as C, umum as U
 
+if len(sys.argv) < 2 or not re.fullmatch(r'20\d\d-\d\d-\d\d', sys.argv[1]):
+    sys.exit(__doc__.strip())
 SEJAK = sys.argv[1]
 PILIH = sys.argv[2:] or ['kalibrr', 'himalayas', 'dealls', 'kitalulus', 'devjobs', 'indeed', 'linkedin']
 OUT = os.path.join(C.SISIR, dt.date.today().strftime('%Y%m%d'))
 os.makedirs(OUT, exist_ok=True)
+GAGAL = {}              # sumber -> daftar keterangan permintaan yang gagal
+
+
+def catat_gagal(sumber, ket):
+    GAGAL.setdefault(sumber, []).append(ket)
+    print(f'  GAGAL {sumber}: {ket}', flush=True)
+
+
+def unduh(sumber, url, ket, header=None, boleh_404=False):
+    """Isi halaman, atau None (dan tercatat gagal) kalau HTTP bukan 200.
+    boleh_404: 404 wajar (halaman terakhir sudah lewat, atau iklan sudah dihapus), jadi tidak dihitung gagal."""
+    t, kode = U.unduh(url, header, kode=True)
+    if kode != '200':
+        if not (boleh_404 and kode == '404'):
+            catat_gagal(sumber, f'{ket} (HTTP {kode})')
+        return None
+    return t
+
+
+def unduh_json(sumber, url, ket, header=None):
+    t = unduh(sumber, url, ket, header)
+    if t is None:
+        return None
+    try:
+        return json.loads(t)
+    except ValueError:
+        catat_gagal(sumber, f'{ket} (balasan bukan JSON)')
+        return None
 
 
 def baris(sumber, judul, perusahaan, lokasi, tanggal, link, gaji='', deskripsi='', extra=''):
@@ -25,8 +56,8 @@ def baris(sumber, judul, perusahaan, lokasi, tanggal, link, gaji='', deskripsi='
 
 
 def simpan(nama, rows):
-    json.dump(rows, open(os.path.join(OUT, f'mentah_{nama}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-    print(f'{nama}: {len(rows)} iklan sejak {SEJAK}', flush=True)
+    U.tulis_json(os.path.join(OUT, f'mentah_{nama}.json'), rows)
+    print(f'{nama}: {len(rows)} iklan sejak {SEJAK}' + (' (TIDAK LENGKAP)' if GAGAL.get(nama) else ''), flush=True)
 
 
 def kalibrr():
@@ -34,16 +65,15 @@ def kalibrr():
     for kw in C.KATA_KUNCI:
         for off in range(0, 500, 100):
             u = 'https://www.kalibrr.com/kjs/job_board/search?' + urllib.parse.urlencode(dict(limit=100, offset=off, sort='Freshness', text=kw))
-            try:
-                jobs = json.loads(U.unduh(u)).get('jobs', [])
-            except Exception:
+            isi = unduh_json('kalibrr', u, f'{kw}, mulai {off}')
+            if isi is None:
                 break
-            baru = 0
+            jobs = isi.get('jobs', [])
             for j in jobs:
                 tgl = (j.get('activation_date') or '')[:10]
                 if tgl < SEJAK or j['id'] in seen:
                     continue
-                seen.add(j['id']); baru += 1
+                seen.add(j['id'])
                 co = j.get('company') or {}
                 loc = json.dumps(j.get('google_location') or {}, ensure_ascii=False)
                 kota = ', '.join(re.findall(r'"(?:city|region)":\s*"([^"]+)"', loc)) or loc[:80]
@@ -64,10 +94,10 @@ def himalayas():
     for kw in C.KATA_KUNCI:
         for page in range(1, 6):
             u = f'https://himalayas.app/jobs/api/search?q={urllib.parse.quote(kw)}&country=Indonesia&sort=recent&page={page}'
-            try:
-                jobs = json.loads(U.unduh(u)).get('jobs', [])
-            except Exception:
+            isi = unduh_json('himalayas', u, f'{kw}, halaman {page}')
+            if isi is None:
                 break
+            jobs = isi.get('jobs', [])
             for j in jobs:
                 if float(j.get('pubDate') or 0) < batas or j['guid'] in seen:
                     continue
@@ -92,10 +122,10 @@ def dealls():
         for page in range(1, 4):
             u = ('https://api.sejutacita.id/v1/explore-job/job?' + urllib.parse.urlencode(dict(page=page, limit=30, search=kw, published='true',
                  status='active', sortParam='publishedAt', sortBy='desc')))
-            try:
-                docs = (json.loads(U.unduh(u, H)).get('data') or {}).get('docs', [])
-            except Exception:
+            isi = unduh_json('dealls', u, f'{kw}, halaman {page}', H)
+            if isi is None:
                 break
+            docs = (isi.get('data') or {}).get('docs', [])
             for d in docs:
                 tgl = (d.get('publishedAt') or '')[:10]
                 if tgl < SEJAK or d['id'] in seen:
@@ -115,18 +145,25 @@ def kitalulus():
     rows, links = [], {}
     for kw in C.KATA_KUNCI:
         for page in (1, 2, 3):
-            t = U.unduh('https://www.kitalulus.com/lowongan/cari?' + urllib.parse.urlencode({'keyword': kw} | ({'page': page} if page > 1 else {})))
+            param = {'keyword': kw} | ({'page': page} if page > 1 else {})
+            t = unduh('kitalulus', 'https://www.kitalulus.com/lowongan/cari?' + urllib.parse.urlencode(param), f'{kw}, halaman {page}', boleh_404=page > 1)
+            if t is None:
+                break
             L = set(re.findall(r'href="(/lowongan/detail/[^"#?]+)"', t))
             new = L - set(links)
-            for l in L: links.setdefault(l, kw)
-            if not new: break
+            for l in L:
+                links.setdefault(l, kw)
+            if not new:
+                break
             time.sleep(1)
     for l in links:
-        t = U.unduh('https://www.kitalulus.com' + l)
+        t = unduh('kitalulus', 'https://www.kitalulus.com' + l, l, boleh_404=True)
+        if t is None:
+            continue
         for m in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', t, re.S):
             try:
                 j = json.loads(m)
-            except Exception:
+            except ValueError:
                 continue
             if not (isinstance(j, dict) and j.get('@type') == 'JobPosting') or (j.get('datePosted') or '')[:10] < SEJAK:
                 continue
@@ -146,18 +183,23 @@ def devjobs():
     from email.utils import parsedate_to_datetime
     rows = []
     for page in range(1, 15):
-        t = U.unduh('https://devjobsindo.org/ngo-jobs/feed/' + (f'?paged={page}' if page > 1 else ''))
+        t = unduh('devjobs', 'https://devjobsindo.org/ngo-jobs/feed/' + (f'?paged={page}' if page > 1 else ''), f'halaman {page}',
+                  boleh_404=page > 1)
+        if t is None:
+            break
         items = re.findall(r'<item>(.*?)</item>', t, re.S)
         stop = False
         for it in items:
             g = lambda tag: (re.search('<' + tag + r'>(.*?)</' + tag + '>', it, re.S) or [None, ''])[1]
             tgl = parsedate_to_datetime(g('pubDate')).date().isoformat()
             if tgl < SEJAK:
-                stop = True; continue
+                stop = True
+                continue
             isi = re.sub(r'<!\[CDATA\[|\]\]>', '', g('content:encoded') or g('description'))
             rows.append(baris('devjobsindo', U.teks(g('title')), '(lihat deskripsi)', '', tgl, U.teks(g('link')), '', isi,
                               ', '.join(U.teks(c) for c in re.findall(r'<category>(.*?)</category>', it, re.S))))
-        if stop or not items: break
+        if stop or not items:
+            break
         time.sleep(1.5)
     simpan('devjobs', rows)
 
@@ -173,19 +215,23 @@ def jobspy(site):
                 return scrape_jobs(**kw)
             except Exception as e:
                 print('  error', kw.get('search_term'), str(e)[:120], flush=True)
-                if coba == 0 and ('403' in str(e) or '429' in str(e)): time.sleep(60)
+                if coba == 0 and ('403' in str(e) or '429' in str(e)):
+                    time.sleep(60)
+        catat_gagal(site, f"{kw.get('search_term')}, {kw.get('location')}")
         return None
     for k in C.KATA_KUNCI:
         if site == 'indeed':
             panggil = [dict(location=l, hours_old=jam) for l in C.LOKASI_PORTAL] + [dict(location='Indonesia', is_remote=True)]
             for p in panggil:
                 df = run(site_name=['indeed'], search_term=k, country_indeed='Indonesia', fetch_description=True, results_wanted=50, **p)
-                if df is not None: _tambah(rows, seen, df, 'Indeed (JobSpy)')
+                if df is not None:
+                    _tambah(rows, seen, df, 'Indeed (JobSpy)')
                 time.sleep(4)
         else:
             df = run(site_name=['linkedin'], search_term=k, location=C.LOKASI_PORTAL[0] + ', Indonesia', results_wanted=30, hours_old=jam,
                      linkedin_fetch_description=True)
-            if df is not None: _tambah(rows, seen, df, 'LinkedIn (JobSpy)')
+            if df is not None:
+                _tambah(rows, seen, df, 'LinkedIn (JobSpy)')
             time.sleep(6)
     simpan(site, rows)
 
@@ -202,9 +248,19 @@ def _tambah(rows, seen, df, label):
                           '' if str(r.get('description')) == 'nan' else r.get('description'), 'remote' if r.get('is_remote') is True else ''))
 
 
+SUMBER = {'kalibrr': kalibrr, 'himalayas': himalayas, 'dealls': dealls, 'kitalulus': kitalulus, 'devjobs': devjobs,
+          'indeed': lambda: jobspy('indeed'), 'linkedin': lambda: jobspy('linkedin')}
+
 for s in PILIH:
+    if s not in SUMBER:
+        catat_gagal(s, 'nama sumber tidak dikenal; pilihan: ' + ' '.join(SUMBER))
+        continue
     try:
-        {'kalibrr': kalibrr, 'himalayas': himalayas, 'dealls': dealls, 'kitalulus': kitalulus, 'devjobs': devjobs,
-         'indeed': lambda: jobspy('indeed'), 'linkedin': lambda: jobspy('linkedin')}[s]()
-    except Exception as e:
-        print(f'{s}: GAGAL {e}', flush=True)
+        SUMBER[s]()
+    except Exception as e:                  # satu sumber rusak tidak boleh menghentikan sumber lain
+        catat_gagal(s, f'berhenti di tengah jalan: {e!r}')
+
+if GAGAL:
+    print('\nTIDAK LENGKAP, sebutkan di laporan:')
+    for s, ket in GAGAL.items():
+        print(f'  {s}: {len(ket)} permintaan gagal, mis. {ket[0]}')

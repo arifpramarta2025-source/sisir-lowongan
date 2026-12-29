@@ -9,12 +9,17 @@ AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROFIL = os.path.join(AKAR, 'profil.json')
 if not os.path.exists(PROFIL):
     sys.exit('profil.json belum ada. Jalankan:  python skrip/mulai.py   lalu isi profil.json (lihat PROFIL.md).')
-P = json.load(open(PROFIL, encoding='utf-8'))
+with open(PROFIL, encoding='utf-8') as _f:
+    P = json.load(_f)
 CV = os.path.join(AKAR, 'PROFIL-CV.md')
 _belum = []
 if not P.get('profil_selesai'):
     _belum.append('profil.json masih contoh ("profil_selesai": false)')
-if not os.path.exists(CV) or 'STATUS: CONTOH' in open(CV, encoding='utf-8').read():
+_isi_cv = 'STATUS: CONTOH'
+if os.path.exists(CV):
+    with open(CV, encoding='utf-8') as _f:
+        _isi_cv = _f.read()
+if 'STATUS: CONTOH' in _isi_cv:
     _belum.append('PROFIL-CV.md belum diisi (masih ada baris "STATUS: CONTOH")')
 if _belum and os.environ.get('SISIR_IZINKAN_CONTOH') != '1':
     sys.exit('Profil belum siap: ' + '; '.join(_belum) + '.\n'

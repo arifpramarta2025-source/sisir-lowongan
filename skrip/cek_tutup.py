@@ -17,12 +17,12 @@ from ambil_jd import ambil
 
 TERAPKAN = '--terapkan' in sys.argv
 HARI = dt.date.today()
-BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
 OUT = os.path.join(C.SISIR, HARI.strftime('%Y%m%d'))
 os.makedirs(OUT, exist_ok=True)
 A = pd.read_csv(C.TABEL, keep_default_na=False, dtype=str)
-TUTUP = re.compile(r'^(sudah tutup|tutup \(kedaluwarsa\)|kedaluwarsa)', re.I)
-cek = A[A.hasil.str.startswith('Masuk') & (A.dilamar == 'tidak') & ~A.status_lowongan.str.match(TUTUP)]
+cek = A[A.hasil.str.startswith('Masuk') & (A.dilamar == 'tidak') & ~A.status_lowongan.str.match(U.STATUS_TUTUP)]
+if cek.empty:
+    sys.exit('Tidak ada lowongan yang perlu dicek (belum ada yang Masuk, atau semuanya sudah dilamar/tutup).')
 
 lap = []
 for i, r in cek.iterrows():
@@ -39,8 +39,8 @@ for i, r in cek.iterrows():
     print(st, '|', r.lowongan[:45], '|', r.perusahaan[:30], flush=True)
     if TERAPKAN:
         if st.startswith('tutup'):
-            A.at[i, 'status_lowongan'] = f'Sudah tutup (cek {HARI.day} {BULAN[HARI.month - 1]} {HARI.year})'
-        if st in ('buka',) or st.startswith('tutup'):
+            A.at[i, 'status_lowongan'] = f'Sudah tutup (cek {U.tgl_id(HARI)})'
+        if st == 'buka' or st.startswith('tutup'):
             A.at[i, 'tgl_cek'] = HARI.isoformat()
 
 L = pd.DataFrame(lap)

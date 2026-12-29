@@ -1,14 +1,39 @@
 """Fungsi bersama: unduh, bersihkan HTML, skor, mode dari lokasi, gaji, kunci duplikat."""
-import re, html, subprocess, unicodedata, sys
+import re, html, json, subprocess, unicodedata, sys
 import config as C
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
 
+BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+STATUS_TUTUP = re.compile(r'^(sudah tutup|tutup \(kedaluwarsa\)|kedaluwarsa)', re.I)     # isi kolom status_lowongan
+BATAS_SAMBUNG, BATAS_UNDUH = '15', '60'                                                # detik
+
+
+def tgl_id(d):
+    return f'{d.day} {BULAN[d.month - 1]} {d.year}'
+
+
+def baca_json(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def tulis_json(path, isi, indent=0):
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(isi, f, ensure_ascii=False, indent=indent)
+
+
+def argumen(doc, n=1):
+    """Hentikan dengan petunjuk pemakaian (docstring skrip) kalau argumen wajibnya kurang."""
+    if len(sys.argv) <= n:
+        sys.exit(doc.strip())
+
+
 def unduh(url, header=None, kode=False):
-    """curl -sL; kembalikan teks (dan kode HTTP kalau kode=True)."""
-    cmd = ['curl', '-sL', '-A', C.UA, '-w', '\n%{http_code}']
+    """curl -sL; kembalikan teks (dan kode HTTP kalau kode=True; '000' = tidak tersambung atau kehabisan waktu)."""
+    cmd = ['curl', '-sL', '--connect-timeout', BATAS_SAMBUNG, '--max-time', BATAS_UNDUH, '-A', C.UA, '-w', '\n%{http_code}']
     for h in (header or []):
         cmd += ['-H', h]
     r = subprocess.run(cmd + [url], capture_output=True)
@@ -55,39 +80,56 @@ def angka(x):
 
 
 # ---------------- gaji ----------------
-def _ke_rupiah(s):
-    s = s.strip().lower().replace(' ', '')
-    if not s or s == 'nan':
+_ANGKA = r'(\d[\d.,]*|nan)'
+_SATUAN = r'\s*(jt|juta|rb|ribu)?(?![a-z])'
+_MATA_UANG = r'(?:\b(?:rp|idr)\.?\s*)'
+_ASING = r'(?:usd|sgd|eur|us\$|\$|€)'
+_GAJI = r'(?:\bgaji(?![^0-9]{0,12}' + _ASING + r')[^0-9]{0,12})'
+_AWAL = r'(?:\b(?:rp|idr)\.?\s*|' + _GAJI + ')'
+_BUKAN = r'(?!\s*\(?\s*(?:' + _ASING + r'|(?:/|per)\s*(?:hour|jam|day|hari|year|tahun|annum)))'     # valas atau bukan bulanan
+_SAMPAI = r'\s*(?:[-–—]|s/d|sampai|hingga)\s*'
+_KISARAN = _ANGKA + _SATUAN + _SAMPAI + _MATA_UANG + '?' + _ANGKA + r'(?![\d.,]*\d)' + _SATUAN + _BUKAN
+_PER_BULAN = r'\s*(?:/|per\s*)\s*(?:bulan|bln|month)'
+POLA_KISARAN = re.compile(_AWAL + _KISARAN, re.I)
+POLA_TUNGGAL = [re.compile(_MATA_UANG + _ANGKA + _SATUAN + _PER_BULAN, re.I),       # Rp 9 juta per bulan
+                re.compile(_GAJI + _ANGKA + r'(?![\d.,]*\d)' + _SATUAN + _BUKAN + r'(?!\s*[-–—]\s*\d)', re.I)]     # Gaji: Rp 9.000.000
+POLA_UTUH = [re.compile(r'\s*' + _MATA_UANG + '?' + _KISARAN + r'\s*', re.I),       # seluruh teks hanya berisi gaji
+             re.compile(r'\s*' + _MATA_UANG + _ANGKA + _SATUAN + r'\s*', re.I)]
+GAJI_MASUK_AKAL = 300_000       # di bawah ini kemungkinan USD atau angka lain
+
+
+def _ke_rupiah(s, satuan=''):
+    """'7,5' + 'jt' -> 7500000; '9.000.000' -> 9000000. Angka < 1000 tanpa satuan dianggap juta."""
+    s = str(s or '').strip().lower().strip('.,')
+    if not re.fullmatch(r'\d[\d.,]*', s):
         return None
-    jt = 'jt' in s or 'juta' in s
-    s = re.sub(r'[^0-9.,]', '', s)
-    if not s:
-        return None
-    if re.fullmatch(r'\d+(\.\d+)?', s) and (jt or float(s) < 1000 or float(s) >= 100_000):   # "7.5" jt atau 6000000.0
-        v = float(s)
-        return int(v * 1_000_000) if v < 1000 else int(v)
-    if re.fullmatch(r'\d{1,3}([.,]\d{3})+', s):          # 9.000.000 atau 9,000,000
+    if re.fullmatch(r'\d{1,3}([.,]\d{3})+', s) and satuan not in ('jt', 'juta'):      # 9.000.000 atau 9,000,000
         v = float(re.sub(r'[.,]', '', s))
-    else:                                               # 7,5 (jt)
-        v = float(s.replace('.', '').replace(',', '.'))
+    elif re.fullmatch(r'\d+([.,]\d+)?', s):                                          # 7.5 | 7,5 | 6000000.0
+        v = float(s.replace(',', '.'))
+    else:
+        return None
+    if satuan in ('rb', 'ribu'):
+        return int(v * 1_000)
     return int(v * 1_000_000) if v < 1000 else int(v)
 
 
 def parse_gaji(t):
     """Cari kisaran gaji bulanan di teks bebas. -> (min, maks) dalam rupiah, atau (None, None)."""
     t = str(t or '')
-    m = re.search(r'gaji[^0-9]{0,6}([0-9][0-9.,]*)(?:\s*(?:jt|juta))?\s*[-–]\s*(?:rp\.?\s*)?([0-9][0-9.,]*|nan)', t, re.I) \
-        or re.search(r'rp\.?\s*([0-9][0-9.,]*)\s*(?:jt|juta)?\s*[-–]\s*rp\.?\s*([0-9][0-9.,]*)', t, re.I)
+    m = POLA_KISARAN.search(t) or POLA_UTUH[0].fullmatch(t)
     if m:
-        a, b = _ke_rupiah(m.group(1)), _ke_rupiah(m.group(2))
-        if a and a < 300_000 and b is None:      # USD atau angka aneh
+        a, sa, b, sb = (x.lower() if x else '' for x in m.groups())
+        lo, hi = _ke_rupiah(a, sa or sb), _ke_rupiah(b, sb or sa)                     # "7 - 10 jt": satuan berlaku untuk keduanya
+    else:
+        m = POLA_TUNGGAL[0].search(t) or POLA_TUNGGAL[1].search(t) or POLA_UTUH[1].fullmatch(t)
+        if not m:
             return None, None
-        return a, b or a
-    m = re.search(r'rp\.?\s*([0-9][0-9.,]{5,})\s*(per|/|perbulan|per month)', t, re.I)
-    if m:
-        a = _ke_rupiah(m.group(1))
-        return a, a
-    return None, None
+        lo = hi = _ke_rupiah(m.group(1), (m.group(2) or '').lower())
+    hi = hi or lo
+    if not hi or hi < GAJI_MASUK_AKAL:
+        return None, None
+    return lo, hi
 
 
 def lolos_gaji_bursa(gmin, gmaks):

@@ -19,7 +19,7 @@ if len(sys.argv) < 2 or not re.fullmatch(r'20\d\d-\d\d-\d\d', sys.argv[1]):
 SEJAK = sys.argv[1]
 OUT = os.path.join(C.SISIR, dt.date.today().strftime('%Y%m%d'))
 os.makedirs(OUT, exist_ok=True)
-rows = {}
+rows, gagal = {}, []
 
 
 def catat(o):
@@ -61,9 +61,13 @@ for kw in C.KATA_KUNCI:
             jalan(json.loads(m.group(1)))
             break
         time.sleep(5)
+    else:
+        gagal.append(f'{kw} (HTTP {kode})')
     print(f'  {kw}: HTTP {kode}, {len(rows) - sebelum} iklan baru terbaca', flush=True)
     time.sleep(3)
 
 baru = [r for r in rows.values() if r['tanggal'] >= SEJAK]
-json.dump(baru, open(os.path.join(OUT, 'mentah_glints.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+U.tulis_json(os.path.join(OUT, 'mentah_glints.json'), baru)
 print(f'glints: {len(baru)} iklan sejak {SEJAK} (dari {len(rows)} yang terbaca)')
+if gagal:
+    print('TIDAK LENGKAP, sebutkan di laporan. Gagal dibaca: ' + '; '.join(gagal))

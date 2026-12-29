@@ -20,14 +20,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config as C, umum as U
 
 HARI = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today()
-BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
-tgl_id = lambda d: f'{d.day} {BULAN[d.month - 1]} {d.year}'
 
 A = pd.read_csv(C.TABEL, keep_default_na=False, dtype=str)
-TEKS = json.load(open(C.TEKS_BURSA, encoding='utf-8'))
-META = json.load(open(C.META_BURSA, encoding='utf-8'))
-KIRIM = json.load(open(C.TERKIRIM, encoding='utf-8'))
-TUTUP = re.compile(r'^(sudah tutup|tutup \(kedaluwarsa\)|kedaluwarsa)', re.I)
+TEKS, META, KIRIM = U.baca_json(C.TEKS_BURSA), U.baca_json(C.META_BURSA), U.baca_json(C.TERKIRIM)
 
 
 def tenggat_iso(r, t):
@@ -43,7 +38,7 @@ for r in A.itertuples():
         continue
     if r.dilamar != 'tidak':
         keluar.append((r.kunci, 'sudah dilamar')); continue
-    if TUTUP.search(r.status_lowongan):
+    if U.STATUS_TUTUP.search(r.status_lowongan):
         keluar.append((r.kunci, 'sudah tutup')); continue
     if not U.lolos_gaji_bursa(r.gaji_min, r.gaji_maks):
         keluar.append((r.kunci, f'gaji maks {r.gaji_maks}')); continue
@@ -61,7 +56,7 @@ for r in A.itertuples():
     total, ko = U.skor(s)
     if total < C.AMBANG_BURSA:
         keluar.append((r.kunci, f'skor {total} < {C.AMBANG_BURSA}')); continue
-    it ={k: t[k] for k in ['pos', 'org', 'tipe', 'lok', 'mode', 'kontrak', 'deadline']}
+    it = {k: t[k] for k in ['pos', 'org', 'tipe', 'lok', 'mode', 'kontrak', 'deadline']}
     it.update(iso=iso, link=t['link'], email=t['email'], subj=t['subj'], s=s, total=float(total), ko=ko, wfh=t['wfh'],
               alasan=t['alasan'], gap=t['gap'], aksi=t['aksi'], kunci=r.kunci)
     if t.get('opsional'):
@@ -100,7 +95,7 @@ def metode():
     teks = (f'Skor tidak memasukkan besaran gaji. {g}Bursa hanya menampilkan lowongan berskor ≥{C.AMBANG_BURSA} '
             f'(tabel kualifikasi mencatat semua yang ≥{C.AMBANG_MASUK}). Urutan apply: lowongan yang kamu tandai pilihan, '
             f'lalu tenggat ≤{C.TENGGAT_DEKAT_HARI} hari, lalu skor tertinggi. {C.KUOTA_MINGGUAN} teratas menjadi "Lowongan minggu ini"; sisanya cadangan.')
-    return dict(baris=[(n, w, t) for n, w, t in rows], teks=teks)
+    return dict(baris=rows, teks=teks)
 
 
 def urut(it):
@@ -124,7 +119,7 @@ n_bawah = sum(1 for k, a in keluar if a.startswith('skor '))
 CATATAN_GAJI = (f'Lowongan dengan gaji maks di bawah Rp{C.GAJI_MAKS_MINIMAL_BURSA / 1_000_000:g} jt tidak ditampilkan. '
                 if C.GAJI_MAKS_MINIMAL_BURSA else '')
 sub = (f'<b>{min(len(items), C.KUOTA_MINGGUAN)} lowongan untuk minggu ini</b>, ditambah {max(len(items) - C.KUOTA_MINGGUAN, 0)} cadangan '
-       f'(semuanya skor ≥{C.AMBANG_BURSA}), per {tgl_id(HARI)}, disaring dari {n_kel} kelompok sumber (lihat di bawah). '
+       f'(semuanya skor ≥{C.AMBANG_BURSA}), per {U.tgl_id(HARI)}, disaring dari {n_kel} kelompok sumber (lihat di bawah). '
        f'{n_bawah} lowongan lain berskor {C.AMBANG_MASUK}–{C.AMBANG_BURSA - 0.5:g} tetap tercatat di tabel kualifikasi, tidak ditampilkan di sini. '
        f'Urutan <b>#1, #2, dst. adalah urutan apply</b>: lowongan pilihanmu dulu, lalu tenggat ≤{C.TENGGAT_DEKAT_HARI} hari, lalu skor tertinggi. '
        + CATATAN_GAJI +
@@ -139,9 +134,9 @@ open(os.path.join(C.BURSA, 'index.html'), 'w', encoding='utf-8').write(html.repl
 
 # laporan perubahan dibanding build sebelumnya
 p_lalu = os.path.join(C.BURSA, 'build_terakhir.json')
-lalu = json.load(open(p_lalu, encoding='utf-8')) if os.path.exists(p_lalu) else []
+lalu = U.baca_json(p_lalu) if os.path.exists(p_lalu) else []
 kini = [it['kunci'] for it in items]
-json.dump(kini, open(p_lalu, 'w', encoding='utf-8'))
+U.tulis_json(p_lalu, kini)
 pd.DataFrame(perlu or [dict(kunci='', lowongan='', perusahaan='', hasil='', link='')]).to_csv(
     os.path.join(C.BURSA, 'perlu_teks.csv'), index=False, encoding='utf-8-sig')
 print(f'Bursa: {len(items)} lowongan -> bursa/index.html')

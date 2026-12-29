@@ -86,17 +86,19 @@ def ambil(link):
 
 if __name__ == '__main__':
     import pandas as pd
+    U.argumen(__doc__)
     f = sys.argv[1]
     K = pd.read_csv(f, keep_default_na=False)
     hasil = {}
     for r in K.itertuples():
-        if not getattr(r, 'link', ''):
+        if not getattr(r, 'judul', ''):          # kandidat.csv kosong
             continue
         x = ambil(r.link)
         if not x['text']:
             x['text'] = U.teks(getattr(r, 'deskripsi', ''))
-        hasil[r.link] = x
+        hasil[r.link or 'tanpa tautan: ' + r.kunci_nama] = x
         print(x['status'], x['kode'], len(x['text']), r.judul[:50], '|', r.perusahaan[:30], flush=True)
-        time.sleep(7 if 'linkedin' in r.link else 1.5)
-    json.dump(hasil, open(os.path.join(os.path.dirname(f), 'jd.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        if r.link:
+            time.sleep(7 if 'linkedin' in r.link else 1.5)
+    U.tulis_json(os.path.join(os.path.dirname(f), 'jd.json'), hasil)
     print('SELESAI', len(hasil))

@@ -91,6 +91,7 @@ Rincian alur untuk Claude ada di `.claude/skills/sisir-lowongan/SKILL.md`.
 | `sisir/` | hasil mentah per sisiran | **tidak** |
 | `masukan/` | poster atau tautan lowongan yang kamu temukan sendiri; diproses di sisiran berikutnya | **tidak** |
 | `skrip/` | skrip Python | ya |
+| `tests/` | tes otomatis tanpa internet: `python -m unittest discover tests` | ya |
 | `bursa/template.html` | tampilan Bursa | ya |
 | `bursa/index.html` | Bursa hasil generate | **tidak** |
 
