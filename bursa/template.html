@@ -169,6 +169,12 @@ const TODAY=new Date(D.meta.tanggal_iso+"T00:00:00+07:00");
 const now=new Date(); const ref=now>TODAY?now:TODAY;
 const days=iso=>iso?Math.ceil((new Date(iso+"T23:59:00+07:00")-ref)/864e5):null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Catatan lamaran boleh memakai format sederhana (tebal, miring, baris baru, daftar, tautan http/https/mailto).
+// Tag dan atribut lain ditampilkan sebagai teks biasa, tidak dijalankan.
+const catatan=s=>esc(s==null?"":s)
+  .replace(/&lt;(\/?(?:b|strong|i|em|u|p|ul|ol|li)|br)\s*\/?&gt;/gi,"<$1>")
+  .replace(/&lt;a\s+href=(&quot;|')((?:https?:\/\/|mailto:)(?:(?!&quot;|&lt;|&gt;)[^\s'])+)\1(?:(?!&lt;|&gt;).)*&gt;((?:(?!&lt;a\s).)*?)&lt;\/a&gt;/gis,'<a href="$2" target="_blank" rel="noopener">$3</a>')
+  .replace(/&amp;(amp|lt|gt|quot|nbsp|middot|ndash|mdash|#\d+);/g,"&$1;");
 const fmt=n=>String(n).replace(".",",");
 const L={fit:"Fit",lolos:"Lolos",mode:"Mode",emp:"Pemberi",time:"Timing"};
 document.getElementById("sub").innerHTML=D.meta.sub;
@@ -185,10 +191,10 @@ document.getElementById("top3").innerHTML=D.items.filter(it=>!it.ko&&!it.opsiona
 document.getElementById("tawaran").innerHTML=D.tawaran.map(t=>`<div class="row"><b>${esc(t.judul)}</b><span class="st">${esc(t.status)}</span><p>${esc(t.teks)}</p></div>`).join("")||`<div class="row"><p>Belum ada.</p></div>`;
 const PROSES=D.terkirim.filter(r=>r.tahap);D.terkirim=D.terkirim.filter(r=>!r.tahap);
 document.getElementById("progTitle").textContent=`Lamaran berproses (${PROSES.length})`;
-document.getElementById("proses").innerHTML=PROSES.map(r=>`<div class="row"><b>${esc(r.nama)}</b><span class="st">${esc(r.tahap)}</span><p>${r.html}</p></div>`).join("")||`<div class="row"><p>Belum ada yang lolos ke tahap berikutnya.</p></div>`;
+document.getElementById("proses").innerHTML=PROSES.map(r=>`<div class="row"><b>${esc(r.nama)}</b><span class="st">${esc(r.tahap)}</span><p>${catatan(r.html)}</p></div>`).join("")||`<div class="row"><p>Belum ada yang lolos ke tahap berikutnya.</p></div>`;
 document.getElementById("sentTitle").textContent=`Lamaran terkirim (${D.terkirim.length+PROSES.length})`+(PROSES.length?` · ${PROSES.length} berproses (di atas), ${D.terkirim.length} menunggu kabar`:"");
 const dm=iso=>{const m=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];const [y,mo,dd]=iso.split("-");return `${+dd} ${m[+mo-1]}`};
-document.getElementById("sentList").innerHTML=D.terkirim.map(r=>`<details class="srow" data-s="${r.skor}" data-t="${r.tgl}" data-n="${esc(r.nama)}"><summary><span class="sn">${esc(r.nama)}</span><span class="sd">${fmt(r.skor)} · ${dm(r.tgl)}</span></summary><div class="sx"><span class="st">${esc(r.st)}</span><p>${r.html}</p></div></details>`).join("");
+document.getElementById("sentList").innerHTML=D.terkirim.map(r=>`<details class="srow" data-s="${r.skor}" data-t="${r.tgl}" data-n="${esc(r.nama)}"><summary><span class="sn">${esc(r.nama)}</span><span class="sd">${fmt(r.skor)} · ${dm(r.tgl)}</span></summary><div class="sx"><span class="st">${esc(r.st)}</span><p>${catatan(r.html)}</p></div></details>`).join("");
 function card(it,i){
   const d=days(it.iso);
   const dlTxt=d===null?it.deadline:(d<0?"Sudah tutup":`${it.deadline.split(" ").slice(0,2).join(" ")} · ${d} hari`);
